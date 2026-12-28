@@ -1,0 +1,10 @@
+{
+  "name": "vila-brezovica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reservation website for Vila Brezovica — a mountain villa in Brezovica (Šar Mountains).",
+  "scripts": {
+    "start": "python3 -m http.server 3000",
+    "dev": "python3 -m http.server 3000"
+  }
+}

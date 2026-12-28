@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vila Brezovica — Mountain Villa &amp; Reservations</title>
+  <meta name="description" content="A wooden mountain villa above Brezovica in the Šar Mountains. Check availability and reserve your stay." />
+  <meta name="theme-color" content="#2E2620" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts (fall back to system serif/sans if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top" data-page="index">
+
+  <!-- Scroll progress -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Vila Brezovica home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>Vila Brezovica</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#about" data-i18n="nav_about">The Villa</a>
+      <a href="#stay" data-i18n="nav_stay">Stays</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#location" data-i18n="nav_location">Location</a>
+      <a href="#reserve" data-i18n="nav_reserve">Reserve</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a class="nav__terms" href="terms.html" data-i18n="nav_terms">Terms</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="sq" class="active" aria-pressed="true">SQ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="sr" aria-pressed="false">SR</button>
+      </div>
+      <a class="nav__cta" href="#reserve" data-i18n="nav_cta">Book a stay</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__media" id="heroMedia" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__inner container">
+        <p class="eyebrow eyebrow--light" data-i18n="hero_eyebrow">Mountain villa · Šar Mountains</p>
+        <h1 class="hero__title" data-i18n-html="hero_title">A quiet wooden <em>retreat</em> above Brezovica.</h1>
+        <p class="hero__lead" data-i18n="hero_lead">
+          Hand-built from timber and stone, Vila Brezovica sits at 1,780&nbsp;m with
+          pine air, long views, and a hearth that never quite goes cold.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--brick" href="#reserve" data-i18n="hero_btn_reserve">Check availability</a>
+          <a class="btn btn--ghost" href="#about" data-i18n="hero_btn_explore">Explore the villa</a>
+        </div>
+        <ul class="hero__meta">
+          <li><strong>1,780m</strong><span data-i18n="hero_meta_elev">Elevation</span></li>
+          <li><strong>4</strong><span data-i18n="hero_meta_bed">Bedrooms</span></li>
+          <li><strong>12</strong><span data-i18n="hero_meta_guests">Guests</span></li>
+          <li><strong>Šar</strong><span data-i18n="hero_meta_range">Mountain range</span></li>
+        </ul>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to content" data-i18n="scroll_cue">Scroll</a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span data-i18n="mq_1">Brezovica</span><span data-i18n="mq_2">Wood &amp; Stone</span><span data-i18n="mq_3">Mountain Air</span><span data-i18n="mq_4">Long Views</span><span data-i18n="mq_5">Hearth</span>
+        </div>
+        <div class="marquee__group">
+          <span data-i18n="mq_1">Brezovica</span><span data-i18n="mq_2">Wood &amp; Stone</span><span data-i18n="mq_3">Mountain Air</span><span data-i18n="mq_4">Long Views</span><span data-i18n="mq_5">Hearth</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text reveal">
+          <p class="eyebrow" data-i18n="about_eyebrow">The Villa</p>
+          <h2 data-i18n="about_h2">Built from the mountain, for the mountain.</h2>
+          <p data-i18n="about_p1">
+            Vila Brezovica was raised by local craftsmen using oak beams, hand-laid
+            brick, and stone pulled from the valley below. Inside, the warmth of wood
+            meets the weight of a thick masonry wall — a house that holds the cold
+            out and the quiet in.
+          </p>
+          <p data-i18n="about_p2">
+            Mornings begin with light through the pines; evenings end by the fire
+            with the whole Šar range laid out beyond the terrace. It is a place to
+            slow down, cook slowly, and sleep deeply.
+          </p>
+          <a class="link-arrow" href="#gallery" data-i18n="about_link">See the spaces</a>
+        </div>
+        <figure class="about__media reveal" style="--d:120ms">
+          <img src="images/villa.svg" alt="Placeholder photo of the villa exterior" loading="lazy" />
+          <figcaption data-i18n="about_caption">The villa · replace with your photo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section stats">
+      <div class="container stats__grid">
+        <div class="stat reveal"><span class="stat__num">4</span><span class="stat__label" data-i18n="stat_bed">Bedrooms</span></div>
+        <div class="stat reveal" style="--d:80ms"><span class="stat__num">2</span><span class="stat__label" data-i18n="stat_bath">Bathrooms</span></div>
+        <div class="stat reveal" style="--d:160ms"><span class="stat__num">220<span style="font-size:.5em">m²</span></span><span class="stat__label" data-i18n="stat_space">Living space</span></div>
+        <div class="stat reveal" style="--d:240ms"><span class="stat__num">12</span><span class="stat__label" data-i18n="stat_cap">Guest capacity</span></div>
+      </div>
+    </section>
+
+    <!-- Amenities -->
+    <section class="section amenities" id="amenities">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="amen_eyebrow">What's inside</p>
+          <h2 data-i18n="amen_h2">Everything a mountain stay should have.</h2>
+          <p data-i18n="amen_p">Considered details, drawn from the materials around us — wood, brick, stone, and fire.</p>
+        </header>
+        <div class="amenities__grid">
+          <article class="amenity reveal">
+            <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>
+            <h3 data-i18n="amen_1_h">Wood-fired hearth</h3>
+            <p data-i18n="amen_1_p">A central stone fireplace warms the living room through the longest winters.</p>
+          </article>
+          <article class="amenity reveal" style="--d:80ms">
+            <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20v-7a8 8 0 0116 0v7"/><path d="M2 20h20"/><path d="M12 13v7"/></svg>
+            <h3 data-i18n="amen_2_h">Panoramic terrace</h3>
+            <p data-i18n="amen_2_p">South-facing deck with uninterrupted views over the Šar ridgeline.</p>
+          </article>
+          <article class="amenity reveal" style="--d:160ms">
+            <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M9 5v4M4 14h16"/></svg>
+            <h3 data-i18n="amen_3_h">Fully equipped kitchen</h3>
+            <p data-i18n="amen_3_p">Solid-oak counters, a stove for slow meals, and space for everyone to gather.</p>
+          </article>
+          <article class="amenity reveal">
+            <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/><path d="M12 7v5l3 2"/></svg>
+            <h3 data-i18n="amen_4_h">Sauna &amp; bath</h3>
+            <p data-i18n="amen_4_p">A stone steam bath to undo a day on the slopes, with rainfall showers.</p>
+          </article>
+          <article class="amenity reveal" style="--d:80ms">
+            <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12l4 4L19 6"/><path d="M3 18h18"/></svg>
+            <h3 data-i18n="amen_5_h">Fast Wi-Fi</h3>
+            <p data-i18n="amen_5_p">Reliable connection for remote working — or for ignoring work entirely.</p>
+          </article>
+          <article class="amenity reveal" style="--d:160ms">
+            <svg class="amenity__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+            <h3 data-i18n="amen_6_h">Ski-in location</h3>
+            <p data-i18n="amen_6_p">Minutes from the Brezovica lifts, with heated storage for boards and skis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stay / rooms -->
+    <section class="section stay" id="stay">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="stay_eyebrow">Stays</p>
+          <h2 data-i18n="stay_h2">Rooms for every kind of traveller.</h2>
+          <p data-i18n="stay_p">Book the whole villa, or a single suite — each space keeps the same calm, woody character.</p>
+        </header>
+        <div class="stay__grid">
+          <article class="stay-card reveal">
+            <img src="images/bedroom.svg" alt="Placeholder photo of the bedroom suite" loading="lazy" />
+            <div class="stay-card__body">
+              <h3 data-i18n="stay_1_h">Master Chalet</h3>
+              <p data-i18n="stay_1_p">King bed, brick alcove, and a window seat facing the pines. Sleeps 2.</p>
+              <div class="stay-card__foot">
+                <span class="stay-card__price">€180<small data-i18n="stay_per_night">per night</small></span>
+                <a class="stay-card__link" href="#reserve" data-i18n="stay_reserve">Reserve →</a>
+              </div>
+            </div>
+          </article>
+          <article class="stay-card reveal" style="--d:100ms">
+            <img src="images/living.svg" alt="Placeholder photo of the living room" loading="lazy" />
+            <div class="stay-card__body">
+              <h3 data-i18n="stay_2_h">The Loft</h3>
+              <p data-i18n="stay_2_p">Open mezzanine with a double and a sofa bed. Warm timber everywhere. Sleeps 3.</p>
+              <div class="stay-card__foot">
+                <span class="stay-card__price">€160<small data-i18n="stay_per_night">per night</small></span>
+                <a class="stay-card__link" href="#reserve" data-i18n="stay_reserve">Reserve →</a>
+              </div>
+            </div>
+          </article>
+          <article class="stay-card reveal" style="--d:200ms">
+            <img src="images/kitchen.svg" alt="Placeholder photo of the kitchen" loading="lazy" />
+            <div class="stay-card__body">
+              <h3 data-i18n="stay_3_h">Garden Suite</h3>
+              <p data-i18n="stay_3_p">Ground-floor suite opening onto the terrace and herb garden. Sleeps 4.</p>
+              <div class="stay-card__foot">
+                <span class="stay-card__price">€200<small data-i18n="stay_per_night">per night</small></span>
+                <a class="stay-card__link" href="#reserve" data-i18n="stay_reserve">Reserve →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="gal_eyebrow">Gallery</p>
+          <h2 data-i18n="gal_h2">A look around the house.</h2>
+          <p data-i18n-html="gal_p">Placeholder images — swap these for real photography in the <code>images/</code> folder.</p>
+        </header>
+        <div class="gallery__grid">
+          <figure class="gallery__item reveal-scale"><img src="images/villa.svg" alt="Placeholder: villa exterior" loading="lazy" /><figcaption data-i18n="gal_1">Exterior</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:80ms"><img src="images/living.svg" alt="Placeholder: living room" loading="lazy" /><figcaption data-i18n="gal_2">Living room</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:120ms"><img src="images/bedroom.svg" alt="Placeholder: bedroom" loading="lazy" /><figcaption data-i18n="gal_3">Bedroom</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:160ms"><img src="images/kitchen.svg" alt="Placeholder: kitchen" loading="lazy" /><figcaption data-i18n="gal_4">Kitchen</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:200ms"><img src="images/bath.svg" alt="Placeholder: bath" loading="lazy" /><figcaption data-i18n="gal_5">Bath &amp; sauna</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:240ms"><img src="images/terrace.svg" alt="Placeholder: terrace" loading="lazy" /><figcaption data-i18n="gal_6">Terrace</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="section location" id="location">
+      <div class="container location__grid">
+        <div class="location__text reveal">
+          <p class="eyebrow" data-i18n="loc_eyebrow">Location</p>
+          <h2 data-i18n="loc_h2">Brezovica, where the Šar Mountains begin.</h2>
+          <p data-i18n="loc_p1">
+            Brezovica is a mountain resort on the northern slopes of the Šar range —
+            known for its long ski season, alpine trails, and pine forests. The villa
+            sits just above the village, far enough for silence, close enough for the
+            lifts.
+          </p>
+          <p data-i18n="loc_p2">
+            In winter it is a snow base for the Brezovica ski centre. In summer it is
+            a trailhead for hiking, biking, and cold mountain rivers.
+          </p>
+          <div class="location__facts">
+            <div><strong data-i18n="loc_f1_v">~50 km</strong><span data-i18n="loc_f1_l">From Priština</span></div>
+            <div><strong data-i18n="loc_f2_v">~90 min</strong><span data-i18n="loc_f2_l">From Skopje</span></div>
+            <div><strong data-i18n="loc_f3_v">Dec–Mar</strong><span data-i18n="loc_f3_l">Ski season</span></div>
+            <div><strong data-i18n="loc_f4_v">Jun–Sep</strong><span data-i18n="loc_f4_l">Hiking season</span></div>
+          </div>
+        </div>
+        <div class="location__map reveal-scale" role="img" aria-label="Map of Brezovica location">
+          <span class="location__pin">Brezovica</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reserve -->
+    <section class="section reserve" id="reserve">
+      <div class="container reserve__grid">
+        <div class="reserve__intro reveal">
+          <p class="eyebrow eyebrow--light" data-i18n="res_eyebrow">Reserve</p>
+          <h2 data-i18n="res_h2">Check a date and send a request.</h2>
+          <p data-i18n="res_p">
+            Pick your dates and tell us a little about your stay. We confirm every
+            booking by email — usually within a day.
+          </p>
+          <ul class="reserve__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg> <span data-i18n="res_l1">Free cancellation up to 14 days before arrival</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg> <span data-i18n="res_l2">Linen, firewood, and welcome basket included</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg> <span data-i18n="res_l3">Pets welcome on the ground floor</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg> <span data-i18n="res_l4">Private parking for 3 cars</span></li>
+          </ul>
+          <p class="reserve__note" data-i18n="res_note">
+            This form collects booking requests for each date you choose. True
+            availability locking needs a small database — see the README for options.
+          </p>
+        </div>
+
+        <form class="reserve__form reveal" id="reservationForm" novalidate style="--d:120ms">
+          <div class="form-row">
+            <div class="field">
+              <label for="name" data-i18n="f_name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Ana Marković" data-i18n-placeholder="f_name_ph" required />
+            </div>
+            <div class="field">
+              <label for="email" data-i18n="f_email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" data-i18n-placeholder="f_email_ph" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone" data-i18n="f_phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+381 ..." />
+            </div>
+            <div class="field">
+              <label for="guests" data-i18n="f_guests">Guests</label>
+              <select id="guests" name="guests">
+                <option value="1" data-i18n="f_g1">1 guest</option>
+                <option value="2" selected data-i18n="f_g2">2 guests</option>
+                <option value="3" data-i18n="f_g3">3 guests</option>
+                <option value="4" data-i18n="f_g4">4 guests</option>
+                <option value="6" data-i18n="f_g6">5–6 guests</option>
+                <option value="10" data-i18n="f_g10">7–12 guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="checkIn" data-i18n="f_checkin">Check-in date</label>
+              <input type="date" id="checkIn" name="checkIn" required />
+            </div>
+            <div class="field">
+              <label for="checkOut" data-i18n="f_checkout">Check-out date</label>
+              <input type="date" id="checkOut" name="checkOut" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="room" data-i18n="f_room">Space</label>
+            <select id="room" name="room">
+              <option value="Whole villa" data-i18n="f_r_all">Whole villa</option>
+              <option value="Master Chalet" data-i18n="f_r_1">Master Chalet</option>
+              <option value="The Loft" data-i18n="f_r_2">The Loft</option>
+              <option value="Garden Suite" data-i18n="f_r_3">Garden Suite</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message" data-i18n="f_msg">Anything we should know?</label>
+            <textarea id="message" name="message" placeholder="Pets, arrivals, celebrations…" data-i18n-placeholder="f_msg_ph"></textarea>
+          </div>
+
+          <div class="reserve__summary" id="resSummary" hidden></div>
+          <button class="btn btn--brick" type="submit" style="width:100%; justify-content:center;" data-i18n="f_submit">Send reservation request</button>
+          <p class="form-status" id="formStatus" hidden role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__wrap">
+        <div class="faq__head reveal">
+          <p class="eyebrow" data-i18n="faq_eyebrow">FAQ</p>
+          <h2 data-i18n="faq_h2">Questions, answered.</h2>
+          <p data-i18n="faq_p">Anything else? Write to us through the reservation form or the contact details in the footer.</p>
+        </div>
+        <div class="faq__list reveal" style="--d:100ms">
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span data-i18n="faq_1_q">How do I reserve specific dates?</span><span class="plus" aria-hidden="true"></span></button>
+            <div class="faq__a"><p data-i18n="faq_1_a">Use the reservation form above: pick your check-in and check-out dates, choose your space, and send the request. We confirm by email, usually within a day. Each date range you choose is recorded as its own booking request.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span data-i18n="faq_2_q">What is included in the price?</span><span class="plus" aria-hidden="true"></span></button>
+            <div class="faq__a"><p data-i18n="faq_2_a">Linen, towels, heating, firewood, Wi-Fi, private parking, and a welcome basket are included. Cleaning is done before every stay. Tourist tax, if applicable, is paid locally.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span data-i18n="faq_3_q">Is the villa suitable for winter and skiing?</span><span class="plus" aria-hidden="true"></span></button>
+            <div class="faq__a"><p data-i18n="faq_3_a">Yes. The villa is a few minutes from the Brezovica ski lifts, with heated ski storage and underfloor heating. Roads are maintained in winter; we share exact directions after booking.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span data-i18n="faq_4_q">Can I bring pets?</span><span class="plus" aria-hidden="true"></span></button>
+            <div class="faq__a"><p data-i18n="faq_4_a">Pets are welcome on the ground floor (Garden Suite). Please mention them in the message field so we can prepare. We ask that pets are not left alone in the upper bedrooms.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span data-i18n="faq_5_q">What is the cancellation policy?</span><span class="plus" aria-hidden="true"></span></button>
+            <div class="faq__a"><p data-i18n-html="faq_5_a">Free cancellation up to 14 days before arrival. Between 14 and 3 days we refund 50%. Within 3 days the deposit is non-refundable. Full terms are on the <a href="terms.html" style="color:var(--brick);font-weight:700;">Terms &amp; Conditions</a> page.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false"><span data-i18n="faq_6_q">How do I reach the villa?</span><span class="plus" aria-hidden="true"></span></button>
+            <div class="faq__a"><p data-i18n="faq_6_a">Brezovica is about 90 minutes from Skopje airport and 50 km from Priština. We send pinned directions and the host's contact after your booking is confirmed.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="cta-band">
+      <div class="container">
+        <h2 data-i18n="cta_h2">Your dates are waiting in the mountains.</h2>
+        <p data-i18n="cta_p">Send a reservation request in under a minute, or read the fine print first.</p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn btn--ghost" href="#reserve" data-i18n="cta_btn1">Reserve your stay</a>
+          <a class="btn btn--ink" href="terms.html" style="background:var(--bark);" data-i18n="cta_btn2">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <span class="footer__brand"><span class="brand__mark" aria-hidden="true"></span> Vila Brezovica</span>
+          <p style="max-width:34ch; color:rgba(246,240,228,.7);" data-i18n="ft_desc">A wooden mountain villa above Brezovica in the Šar Mountains. Built from the mountain, for the mountain.</p>
+        </div>
+        <div class="footer__col">
+          <h4 data-i18n="ft_explore">Explore</h4>
+          <a href="#about" data-i18n="nav_about">The Villa</a>
+          <a href="#stay" data-i18n="nav_stay">Stays</a>
+          <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+          <a href="#location" data-i18n="nav_location">Location</a>
+        </div>
+        <div class="footer__col">
+          <h4 data-i18n="ft_plan">Plan</h4>
+          <a href="#reserve" data-i18n="nav_reserve">Reserve</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+          <a href="terms.html" data-i18n="cta_btn2">Terms &amp; Conditions</a>
+        </div>
+        <div class="footer__col">
+          <h4 data-i18n="ft_contact">Contact</h4>
+          <a href="mailto:hello@vilabrezovica.rs">hello@vilabrezovica.rs</a>
+          <a href="tel:+38160000000">+381 60 000 000</a>
+          <span style="color:rgba(246,240,228,.6);" data-i18n="ft_place">Brezovica, Šar Mountains</span>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> <span data-i18n="ft_rights">Vila Brezovica. All rights reserved.</span></span>
+        <a href="terms.html" data-i18n="cta_btn2">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

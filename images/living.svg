@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Living Room">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#B98A5E"/>
+      <stop offset="1" stop-color="#7A4F33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="625" fill="url(#bg)"/>
+  <circle cx="772" cy="148" r="82" fill="#F6F0E4" opacity="0.10"/>
+  <path d="M0 387 L200 312 L400 375 L650 281 L850 362 L1000 312 L1000 625 L0 625 Z" fill="#7A4F33" opacity="0.38"/>
+  <path d="M0 452 L300 387 L550 450 L800 375 L1000 438 L1000 625 L0 625 Z" fill="#B98A5E" opacity="0.30"/>
+  <rect x="18" y="18" width="964" height="589" fill="none" stroke="#F6F0E4" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="500" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" fill="#F6F0E4" letter-spacing="2">Living Room</text>
+  <text x="500" y="344" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#F6F0E4" fill-opacity="0.8" letter-spacing="5">Warm · Wood · Light</text>
+  <text x="500" y="582" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#F6F0E4" fill-opacity="0.6" letter-spacing="3">PLACEHOLDER — REPLACE WITH PHOTO</text>
+</svg>

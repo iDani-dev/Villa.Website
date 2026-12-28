@@ -1,0 +1,254 @@
+/* =====================================================================
+   Vila Brezovica — main.js
+   Animations, navigation, FAQ, and the reservation form.
+   ===================================================================== */
+
+/* ---------- Configuration ---------- */
+const RESERVATION_CONFIG = {
+  // OPTION A (no code): paste your Formspree form URL here, e.g.
+  //   "https://formspree.io/f/abcdwxyz"
+  // Bookings will arrive in your email. See README section 4.
+  endpoint: "https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID",
+
+  // OPTION B (Vercel): set the above to "/api/reservations" and add the
+  // FORMSPREE_ENDPOINT env var in Vercel. See README section 4.
+  //
+  // If the endpoint is still the placeholder, the form runs in demo mode:
+  // it validates and shows a confirmation on screen but sends nothing.
+  demoMode: true,
+};
+
+const NIGHTLY_RATE = 180; // euros per night (edit in README section 3)
+
+/* ---------- Helpers ---------- */
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+/* ---------- Scroll reveal (Intersection Observer) ---------- */
+const revealEls = $$(".reveal, .reveal-scale");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+  );
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("in"));
+}
+
+/* ---------- Header scroll state + progress bar ---------- */
+const header = $("#siteHeader");
+const progress = $("#progress");
+const onScroll = () => {
+  const y = window.scrollY || document.documentElement.scrollTop;
+  header.classList.toggle("scrolled", y > 60);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = h > 0 ? (y / h) * 100 : 0;
+  if (progress) progress.style.width = pct + "%";
+};
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* ---------- Hero parallax ---------- */
+const heroMedia = $("#heroMedia");
+const heroSection = $("#hero");
+let ticking = false;
+const parallax = () => {
+  if (!heroMedia || !heroSection) return;
+  const rect = heroSection.getBoundingClientRect();
+  if (rect.bottom > 0 && rect.top < window.innerHeight) {
+    const offset = rect.top * 0.18;
+    heroMedia.style.transform = `scale(1.12) translateY(${offset}px)`;
+  }
+  ticking = false;
+};
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(parallax);
+    }
+  },
+  { passive: true }
+);
+parallax();
+
+/* ---------- Mobile navigation ---------- */
+const navToggle = $("#navToggle");
+const nav = $("#nav");
+if (navToggle && nav) {
+  navToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+  $$("a", nav).forEach((a) =>
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    })
+  );
+}
+
+/* ---------- Smooth anchor scroll with header offset ---------- */
+$$('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const id = link.getAttribute("href");
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top, behavior: "smooth" });
+  });
+});
+
+/* ---------- FAQ accordion ---------- */
+$$(".faq__item").forEach((item) => {
+  const q = $(".faq__q", item);
+  const a = $(".faq__a", item);
+  q.addEventListener("click", () => {
+    const isOpen = item.classList.contains("open");
+    // close others (optional — comment out for multi-open)
+    $$(".faq__item.open").forEach((other) => {
+      if (other !== item) {
+        other.classList.remove("open");
+        $(".faq__a", other).style.maxHeight = null;
+        $(".faq__q", other).setAttribute("aria-expanded", "false");
+      }
+    });
+    if (isOpen) {
+      item.classList.remove("open");
+      a.style.maxHeight = null;
+      q.setAttribute("aria-expanded", "false");
+    } else {
+      item.classList.add("open");
+      a.style.maxHeight = a.scrollHeight + "px";
+      q.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+/* ---------- Reservation form ---------- */
+const form = $("#reservationForm");
+if (form) {
+  const checkIn = $("#checkIn");
+  const checkOut = $("#checkOut");
+  const guests = $("#guests");
+  const summary = $("#resSummary");
+  const status = $("#formStatus");
+
+  // Prevent past dates.
+  const today = new Date().toISOString().split("T")[0];
+  if (checkIn) checkIn.min = today;
+  if (checkOut) checkOut.min = today;
+
+  const fmt = (iso) => {
+    const locale = typeof t === "function" ? t("_locale") : "en-GB";
+    return new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+  };
+  const nights = () => {
+    if (!checkIn.value || !checkOut.value) return 0;
+    const ms = new Date(checkOut.value) - new Date(checkIn.value);
+    return Math.max(0, Math.round(ms / 86400000));
+  };
+  const renderSummary = () => {
+    const n = nights();
+    if (n > 0) {
+      summary.hidden = false;
+      const nLabel = n > 1 ? t("msg_nights") : t("msg_night");
+      const gLabel = guests.value > 1 ? t("msg_guests") : t("msg_guest");
+      summary.innerHTML = `<span>${n} ${nLabel} · ${guests.value} ${gLabel}</span><strong>€${(n * NIGHTLY_RATE).toLocaleString()}</strong>`;
+    } else {
+      summary.hidden = true;
+    }
+  };
+  [checkIn, checkOut, guests].forEach((el) => el && el.addEventListener("input", renderSummary));
+  document.addEventListener("languagechange:vb", renderSummary);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.className = "form-status";
+    status.hidden = true;
+
+    const n = nights();
+    if (n <= 0) {
+      status.className = "form-status err";
+      status.textContent = t("msg_bad_dates");
+      status.hidden = false;
+      return;
+    }
+
+    const data = {
+      name: $("#name").value.trim(),
+      email: $("#email").value.trim(),
+      phone: $("#phone").value.trim(),
+      checkIn: checkIn.value,
+      checkOut: checkOut.value,
+      nights: n,
+      guests: guests.value,
+      room: $("#room").value,
+      message: $("#message").value.trim(),
+      totalEstimate: n * NIGHTLY_RATE,
+      submittedAt: new Date().toISOString(),
+    };
+
+    if (!data.name || !data.email) {
+      status.className = "form-status err";
+      status.textContent = t("msg_missing");
+      status.hidden = false;
+      return;
+    }
+
+    // Demo mode: no real endpoint configured yet.
+    const isPlaceholder = RESERVATION_CONFIG.endpoint.includes("REPLACE_WITH_YOUR_FORM_ID");
+    if (isPlaceholder) {
+      // Save locally so you can see it works; show confirmation.
+      try {
+        const store = JSON.parse(localStorage.getItem("vila_brezovica_reservations") || "[]");
+        store.push(data);
+        localStorage.setItem("vila_brezovica_reservations", JSON.stringify(store));
+      } catch (_) {}
+      const range = `${fmt(data.checkIn)} → ${fmt(data.checkOut)}`;
+      status.className = "form-status ok";
+      status.innerHTML = t("msg_demo")(data.name.split(" ")[0], range);
+      status.hidden = false;
+      form.reset();
+      summary.hidden = true;
+      return;
+    }
+
+    // Real submission.
+    try {
+      const res = await fetch(RESERVATION_CONFIG.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Network response was not ok");
+      const range = `${fmt(data.checkIn)} → ${fmt(data.checkOut)}`;
+      status.className = "form-status ok";
+      status.innerHTML = t("msg_ok")(data.name.split(" ")[0], range);
+      status.hidden = false;
+      form.reset();
+      summary.hidden = true;
+    } catch (err) {
+      status.className = "form-status err";
+      status.textContent = t("msg_err");
+      status.hidden = false;
+    }
+  });
+}
+
+/* ---------- Footer year ---------- */
+const yearEl = $("#year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

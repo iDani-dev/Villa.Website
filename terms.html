@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms &amp; Conditions — Vila Brezovica</title>
+  <meta name="description" content="Terms and conditions for reservations at Vila Brezovica." />
+  <meta name="theme-color" content="#2E2620" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .terms-hero { background: var(--bark); color: var(--cream); padding-block: clamp(70px, 12vh, 130px) clamp(36px, 6vh, 64px); position: relative; overflow: hidden; }
+    .terms-hero::before { content:""; position:absolute; inset:0; background: url("images/wood.svg"); background-size: 220px 220px; opacity:.14; mix-blend-mode: overlay; }
+    .terms-hero .container { position: relative; }
+    .terms-hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    .terms-body { padding-block: clamp(48px, 8vw, 90px); }
+    .terms-body h2 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin-top: 40px; margin-bottom: 12px; color: var(--walnut); }
+    .terms-body h2:first-of-type { margin-top: 0; }
+    .terms-body p, .terms-body li { color: #4a4138; max-width: 70ch; }
+    .terms-body ul { padding-left: 1.1em; margin: 10px 0; }
+    .terms-body li { list-style: disc; margin-bottom: 8px; }
+    .terms-body a { color: var(--brick); font-weight: 700; }
+    .terms-updated { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--oak); }
+    .back-link { display:inline-flex; align-items:center; gap:8px; margin-top: 8px; font-weight:700; color: var(--oak); }
+  </style>
+</head>
+<body data-page="terms">
+
+  <header class="site-header scrolled" style="position:static;">
+    <a class="brand" href="index.html" aria-label="Vila Brezovica home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>Vila Brezovica</span>
+    </a>
+    <nav class="nav" style="position:static; flex-direction:row; background:none; color:var(--ink); transform:none; width:auto; padding:0; gap:24px; flex-wrap:wrap;">
+      <a href="index.html#about" data-i18n="nav_about">The Villa</a>
+      <a href="index.html#reserve" data-i18n="nav_reserve">Reserve</a>
+      <a href="index.html#faq" data-i18n="nav_faq">FAQ</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="sq" class="active" aria-pressed="true">SQ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="sr" aria-pressed="false">SR</button>
+      </div>
+      <a class="nav__cta" href="index.html#reserve" data-i18n="nav_cta">Book a stay</a>
+    </nav>
+  </header>
+
+  <section class="terms-hero">
+    <div class="container">
+      <p class="eyebrow eyebrow--light" data-i18n="terms_eyebrow">Legal</p>
+      <h1 data-i18n="terms_h1">Terms &amp; Conditions</h1>
+      <p class="terms-updated" data-i18n="terms_updated">Last updated: 28 December 2026</p>
+      <a class="back-link" href="index.html" data-i18n="terms_back">← Back to the villa</a>
+    </div>
+  </section>
+
+  <main class="terms-body">
+    <div class="container">
+      <p data-i18n-html="terms_intro">
+        These terms govern reservations and stays at <strong>Vila Brezovica</strong> ("the Villa", "we", "us").
+        By submitting a reservation request or staying at the Villa, you ("Guest", "you") agree to the terms below.
+        This is a template — replace the placeholders (prices, contact details, jurisdiction) with the owner's real information before going live.
+      </p>
+
+      <h2 data-i18n="terms_1_h">1. Booking &amp; Reservations</h2>
+      <p data-i18n-html="terms_1_p">
+        A reservation is a <strong>request</strong> until confirmed by us in writing (email). We confirm availability
+        and send payment instructions after receiving your dates and details through the reservation form. Each
+        check-in/check-out range you submit is treated as a separate booking request.
+      </p>
+
+      <h2 data-i18n="terms_2_h">2. Prices &amp; Payment</h2>
+      <p data-i18n="terms_2_p">The nightly rate is shown per space (e.g. Whole villa from €180/night). A deposit of 30% secures the booking; the balance is due 14 days before arrival. Accepted methods are bank transfer and card via the payment link we send.</p>
+
+      <h2 data-i18n="terms_3_h">3. Cancellation</h2>
+      <ul>
+        <li data-i18n-html="terms_3_l1">Free cancellation up to <strong>14 days</strong> before arrival — full deposit refunded.</li>
+        <li data-i18n="terms_3_l2">Between 14 and 3 days before arrival — 50% of the deposit is refunded.</li>
+        <li data-i18n="terms_3_l3">Within 3 days of arrival — the deposit is non-refundable.</li>
+        <li data-i18n="terms_3_l4">If we cancel (e.g. property issue), you receive a full refund or an equivalent alternative date.</li>
+      </ul>
+
+      <h2 data-i18n="terms_4_h">4. Check-in &amp; Check-out</h2>
+      <p data-i18n="terms_4_p">Check-in from 15:00, check-out by 11:00, unless otherwise agreed. Early or late times are subject to availability and may incur a fee.</p>
+
+      <h2 data-i18n="terms_5_h">5. House Rules</h2>
+      <ul>
+        <li data-i18n="terms_5_l1">Maximum occupancy must not exceed the booked number of guests.</li>
+        <li data-i18n="terms_5_l2">No smoking inside; designated outdoor areas only.</li>
+        <li data-i18n="terms_5_l3">Pets are allowed on the ground floor by prior arrangement.</li>
+        <li data-i18n="terms_5_l4">Quiet hours: 22:00–08:00, out of respect for neighbours and the mountain.</li>
+        <li data-i18n="terms_5_l5">The Guest is liable for damage beyond normal wear and tear.</li>
+      </ul>
+
+      <h2 data-i18n="terms_6_h">6. Liability</h2>
+      <p data-i18n="terms_6_p">
+        The Villa is provided "as is". We are not liable for personal injury or loss of property except where required
+        by applicable law. Guests use the terrace, sauna, and surrounding terrain at their own risk and should follow
+        local safety guidance, especially in winter conditions.
+      </p>
+
+      <h2 data-i18n="terms_7_h">7. Privacy</h2>
+      <p data-i18n="terms_7_p">
+        We collect only the information needed to manage your booking (name, contact, dates, party size). It is used to
+        confirm and service your stay and is never sold. See our reservation handler for how submissions are stored or forwarded.
+      </p>
+
+      <h2 data-i18n="terms_8_h">8. Changes to these Terms</h2>
+      <p data-i18n="terms_8_p">We may update these terms; the version on this page at the time of booking applies to that stay. Material changes are communicated by email.</p>
+
+      <h2 data-i18n="terms_9_h">9. Contact</h2>
+      <p data-i18n-html="terms_9_p">
+        Questions about these terms: <a href="mailto:hello@vilabrezovica.rs">hello@vilabrezovica.rs</a> or
+        <a href="tel:+38160000000">+381 60 000 000</a>.
+      </p>
+
+      <p style="margin-top:40px;"><a class="btn btn--brick" href="index.html#reserve" data-i18n="terms_cta">Reserve your stay</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <span class="footer__brand"><span class="brand__mark" aria-hidden="true"></span> Vila Brezovica</span>
+          <p style="max-width:34ch; color:rgba(246,240,228,.7);" data-i18n="ft_desc_short">A wooden mountain villa above Brezovica in the Šar Mountains.</p>
+        </div>
+        <div class="footer__col">
+          <h4 data-i18n="ft_explore">Explore</h4>
+          <a href="index.html#about" data-i18n="nav_about">The Villa</a>
+          <a href="index.html#stay" data-i18n="nav_stay">Stays</a>
+          <a href="index.html#gallery" data-i18n="nav_gallery">Gallery</a>
+        </div>
+        <div class="footer__col">
+          <h4 data-i18n="ft_plan">Plan</h4>
+          <a href="index.html#reserve" data-i18n="nav_reserve">Reserve</a>
+          <a href="index.html#faq" data-i18n="nav_faq">FAQ</a>
+          <a href="terms.html" data-i18n="cta_btn2">Terms &amp; Conditions</a>
+        </div>
+        <div class="footer__col">
+          <h4 data-i18n="ft_contact">Contact</h4>
+          <a href="mailto:hello@vilabrezovica.rs">hello@vilabrezovica.rs</a>
+          <a href="tel:+38160000000">+381 60 000 000</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> <span data-i18n="ft_rights">Vila Brezovica. All rights reserved.</span></span>
+        <a href="index.html" data-i18n="ft_back">Back to home</a>
+      </div>
+    </div>
+    <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  </footer>
+  <script src="js/i18n.js"></script>
+</body>
+</html>
