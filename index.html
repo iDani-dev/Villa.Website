@@ -51,6 +51,7 @@
     <section class="hero" id="hero">
       <div class="hero__media" id="heroMedia" aria-hidden="true"></div>
       <div class="hero__overlay" aria-hidden="true"></div>
+      <canvas class="hero__scene" id="sceneCanvas" aria-hidden="true"></canvas>
       <div class="hero__inner container">
         <p class="eyebrow eyebrow--light" data-i18n="hero_eyebrow">Mountain villa · Šar Mountains</p>
         <h1 class="hero__title" data-i18n-html="hero_title">A quiet wooden <em>retreat</em> above Brezovica.</h1>
@@ -85,7 +86,7 @@
     </div>
 
     <!-- About -->
-    <section class="section about" id="about">
+    <section class="section about" id="about" data-scene="embers">
       <div class="container about__grid">
         <div class="about__text reveal">
           <p class="eyebrow" data-i18n="about_eyebrow">The Villa</p>
@@ -104,7 +105,7 @@
           <a class="link-arrow" href="#gallery" data-i18n="about_link">See the spaces</a>
         </div>
         <figure class="about__media reveal" style="--d:120ms">
-          <img src="images/villa.svg" alt="Placeholder photo of the villa exterior" loading="lazy" />
+          <img src="images/villa.svg" alt="Placeholder photo of the villa exterior" />
           <figcaption data-i18n="about_caption">The villa · replace with your photo</figcaption>
         </figure>
       </div>
@@ -121,7 +122,7 @@
     </section>
 
     <!-- Amenities -->
-    <section class="section amenities" id="amenities">
+    <section class="section amenities" id="amenities" data-scene="needles">
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow" data-i18n="amen_eyebrow">What's inside</p>
@@ -164,7 +165,7 @@
     </section>
 
     <!-- Stay / rooms -->
-    <section class="section stay" id="stay">
+    <section class="section stay" id="stay" data-scene="mist">
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow" data-i18n="stay_eyebrow">Stays</p>
@@ -173,7 +174,7 @@
         </header>
         <div class="stay__grid">
           <article class="stay-card reveal">
-            <img src="images/bedroom.svg" alt="Placeholder photo of the bedroom suite" loading="lazy" />
+            <img src="images/bedroom.svg" alt="Placeholder photo of the bedroom suite" />
             <div class="stay-card__body">
               <h3 data-i18n="stay_1_h">Master Chalet</h3>
               <p data-i18n="stay_1_p">King bed, brick alcove, and a window seat facing the pines. Sleeps 2.</p>
@@ -184,7 +185,7 @@
             </div>
           </article>
           <article class="stay-card reveal" style="--d:100ms">
-            <img src="images/living.svg" alt="Placeholder photo of the living room" loading="lazy" />
+            <img src="images/living.svg" alt="Placeholder photo of the living room" />
             <div class="stay-card__body">
               <h3 data-i18n="stay_2_h">The Loft</h3>
               <p data-i18n="stay_2_p">Open mezzanine with a double and a sofa bed. Warm timber everywhere. Sleeps 3.</p>
@@ -195,7 +196,7 @@
             </div>
           </article>
           <article class="stay-card reveal" style="--d:200ms">
-            <img src="images/kitchen.svg" alt="Placeholder photo of the kitchen" loading="lazy" />
+            <img src="images/kitchen.svg" alt="Placeholder photo of the kitchen" />
             <div class="stay-card__body">
               <h3 data-i18n="stay_3_h">Garden Suite</h3>
               <p data-i18n="stay_3_p">Ground-floor suite opening onto the terrace and herb garden. Sleeps 4.</p>
@@ -210,7 +211,7 @@
     </section>
 
     <!-- Gallery -->
-    <section class="section gallery" id="gallery">
+    <section class="section gallery" id="gallery" data-scene="bokeh">
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow" data-i18n="gal_eyebrow">Gallery</p>
@@ -218,18 +219,18 @@
           <p data-i18n-html="gal_p">Placeholder images — swap these for real photography in the <code>images/</code> folder.</p>
         </header>
         <div class="gallery__grid">
-          <figure class="gallery__item reveal-scale"><img src="images/villa.svg" alt="Placeholder: villa exterior" loading="lazy" /><figcaption data-i18n="gal_1">Exterior</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:80ms"><img src="images/living.svg" alt="Placeholder: living room" loading="lazy" /><figcaption data-i18n="gal_2">Living room</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:120ms"><img src="images/bedroom.svg" alt="Placeholder: bedroom" loading="lazy" /><figcaption data-i18n="gal_3">Bedroom</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:160ms"><img src="images/kitchen.svg" alt="Placeholder: kitchen" loading="lazy" /><figcaption data-i18n="gal_4">Kitchen</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:200ms"><img src="images/bath.svg" alt="Placeholder: bath" loading="lazy" /><figcaption data-i18n="gal_5">Bath &amp; sauna</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:240ms"><img src="images/terrace.svg" alt="Placeholder: terrace" loading="lazy" /><figcaption data-i18n="gal_6">Terrace</figcaption></figure>
+          <figure class="gallery__item reveal-scale"><img src="images/villa.svg" alt="Placeholder: villa exterior" /><figcaption data-i18n="gal_1">Exterior</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:80ms"><img src="images/living.svg" alt="Placeholder: living room" /><figcaption data-i18n="gal_2">Living room</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:120ms"><img src="images/bedroom.svg" alt="Placeholder: bedroom" /><figcaption data-i18n="gal_3">Bedroom</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:160ms"><img src="images/kitchen.svg" alt="Placeholder: kitchen" /><figcaption data-i18n="gal_4">Kitchen</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:200ms"><img src="images/bath.svg" alt="Placeholder: bath" /><figcaption data-i18n="gal_5">Bath &amp; sauna</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:240ms"><img src="images/terrace.svg" alt="Placeholder: terrace" /><figcaption data-i18n="gal_6">Terrace</figcaption></figure>
         </div>
       </div>
     </section>
 
     <!-- Location -->
-    <section class="section location" id="location">
+    <section class="section location" id="location" data-scene="ripples">
       <div class="container location__grid">
         <div class="location__text reveal">
           <p class="eyebrow" data-i18n="loc_eyebrow">Location</p>
@@ -258,7 +259,7 @@
     </section>
 
     <!-- Reserve -->
-    <section class="section reserve" id="reserve">
+    <section class="section reserve" id="reserve" data-scene="constellation">
       <div class="container reserve__grid">
         <div class="reserve__intro reveal">
           <p class="eyebrow eyebrow--light" data-i18n="res_eyebrow">Reserve</p>
@@ -339,7 +340,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section faq" id="faq">
+    <section class="section faq" id="faq" data-scene="dust">
       <div class="container faq__wrap">
         <div class="faq__head reveal">
           <p class="eyebrow" data-i18n="faq_eyebrow">FAQ</p>
@@ -376,7 +377,7 @@
     </section>
 
     <!-- CTA band -->
-    <section class="cta-band">
+    <section class="cta-band" data-scene="sparks">
       <div class="container">
         <h2 data-i18n="cta_h2">Your dates are waiting in the mountains.</h2>
         <p data-i18n="cta_p">Send a reservation request in under a minute, or read the fine print first.</p>
@@ -425,5 +426,7 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/scenery.js"></script>
+  <script src="js/sections.js"></script>
 </body>
 </html>
