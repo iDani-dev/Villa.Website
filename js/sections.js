@@ -3,27 +3,32 @@
    A different living scene for each part of the page. Any section with
    a data-scene attribute gets its own canvas behind its content:
 
-     about        -> embers      (sparks rising from the hearth)
-     amenities    -> needles     (green pine needles on the wind)
-     stay         -> mist        (soft fog bands that drift and clear)
-     gallery      -> bokeh       (soft light that sharpens near the cursor)
-     location     -> ripples     (rings spreading from the cursor, like water)
-     reserve      -> constellation (stars that link up around the cursor)
-     faq          -> dust        (motes lit by a warm torch at the cursor)
-     cta-band     -> sparks      (sparks that burst where you click)
+     about          -> embers        (sparks rising from the hearth)
+     amenities      -> needles       (green pine needles on the wind)
+     stay           -> mist          (soft fog bands that drift)
+     gallery        -> bokeh         (soft light that sharpens near the cursor)
+     location       -> ripples       (rings spreading like water)
+     reserve        -> constellation (stars that link up around the cursor)
+     faq            -> dust          (motes lit by a warm torch)
+     cta-band       -> sparks        (sparks that burst where you tap or click)
 
-   Each canvas only animates while its section is on screen. Visitors who
-   prefer reduced motion get no decorative motion at all.
+   Performance:
+   - A section's canvas is only created when a visitor scrolls near it.
+   - A section only animates while it is on screen and the tab is visible.
+   - Glows are drawn from cached images, not rebuilt every frame.
+   - Weaker devices and phones get fewer particles and a 30 fps cap.
+   - Touch screens get a gentle virtual cursor, so the scenes stay alive.
+   - Reduced motion: no scenes at all.
    ===================================================================== */
 (function () {
   "use strict";
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduceMotion.matches) return;
+  const M = window.VBMotion;
+  if (!M || M.reduce.matches) return;
   if (!document.querySelector("[data-scene]")) return;
 
-  const TAU = Math.PI * 2;
-  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const TAU = M.TAU;
+  const clamp = M.clamp;
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const rgba = (c, a) => `rgba(${c},${clamp(a, 0, 1).toFixed(3)})`;
@@ -40,9 +45,10 @@
     cream: "246,240,228",
   };
 
-  // Scale particle counts to the section size (keeps phones light).
+  // Particle counts scale with the section size and device strength.
+  const LOW = M.lowPower ? 0.6 : 1;
   const density = (s, base) =>
-    Math.max(4, Math.round(base * clamp(Math.sqrt(s.w * s.h) / 800, 0.5, 1.25)));
+    Math.max(4, Math.round(base * LOW * clamp(Math.sqrt(s.w * s.h) / 800, 0.5, 1.25)));
   const hsOf = (s) => clamp(s.h / 700, 0.7, 1.5);
 
   // Wrap a particle around the edges with a margin.
@@ -72,6 +78,8 @@
   /* ---------- Embers / sparks (about, cta-band) ---------- */
 
   function embersFx(opts) {
+    const glow = M.glowSprite(opts.glowCol, 256);
+
     function make(s, anywhere) {
       const z = Math.random();
       return {
@@ -94,7 +102,7 @@
       };
     }
 
-    function burst(s, x, y, power) {
+    function burst(x, y, power) {
       const life = rand(0.7, 1.4) * (0.5 + 0.5 * power);
       return {
         burst: true,
@@ -126,6 +134,8 @@
       update(s, dt) {
         const hs = hsOf(s);
         const wind = Math.sin(s.t * 0.25) * 6 * hs;
+        // Scrolling lifts the embers a little.
+        const lift = clamp((s.scrollV || 0) / 1500, -1, 1) * 30 * hs;
 
         for (let i = s.items.length - 1; i >= 0; i--) {
           const p = s.items[i];
@@ -145,10 +155,10 @@
           }
 
           p.heat = Math.max(0, p.heat - dt * 0.5);
-          p.y -= p.vy * dt;
+          p.y -= (p.vy + lift) * dt;
           p.bx += wind * dt * p.f;
 
-          // The cursor warms nearby embers and lifts them.
+          // The cursor (or virtual cursor) warms nearby embers and lifts them.
           if (s.pointerIn) {
             const dx = p.x - s.mx;
             const dy = p.y - s.my;
@@ -177,7 +187,7 @@
             s.acc = Math.min(4, s.acc + Math.min(1.5, sp / 700) * dt * 60);
             while (s.acc >= 1 && s.items.length < 220) {
               s.acc -= 1;
-              s.items.push(burst(s, s.mx + rand(-6, 6), s.my + rand(-6, 6), 0.6));
+              s.items.push(burst(s.mx + rand(-6, 6), s.my + rand(-6, 6), 0.6));
             }
           } else {
             s.acc = 0;
@@ -186,13 +196,10 @@
       },
 
       draw(s, ctx) {
-        const cx = s.w * 0.5;
-        const cy = s.h * 1.02;
-        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(s.w, s.h) * 0.7);
-        g.addColorStop(0, rgba(opts.glowCol, opts.glowA));
-        g.addColorStop(1, rgba(opts.glowCol, 0));
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, s.w, s.h);
+        const D = Math.max(s.w, s.h) * 1.4;
+        ctx.globalAlpha = opts.glowA;
+        ctx.drawImage(glow, s.w * 0.5 - D / 2, s.h * 1.02 - D / 2, D, D);
+        ctx.globalAlpha = 1;
 
         for (const p of s.items) {
           let a;
@@ -213,7 +220,7 @@
       },
 
       press(s, x, y) {
-        for (let i = 0; i < opts.pressN; i++) s.items.push(burst(s, x, y, 1));
+        for (let i = 0; i < opts.pressN; i++) s.items.push(burst(x, y, 1));
       },
     };
   }
@@ -232,12 +239,12 @@
           vx: 0,
           vy: 0,
           z,
-          len: 5 + z * 8,
-          wid: 1.2 + z * 0.9,
+          len: 6 + z * 9,
+          wid: 1.4 + z * 1.0,
           ang: rand(0, TAU),
           spin: rand(-2.2, 2.2),
           ph: rand(0, TAU),
-          a: 0.35 + z * 0.5,
+          a: 0.5 + z * 0.45,
           col: Math.random() < 0.55 ? C.fir : C.sage,
         });
       }
@@ -245,7 +252,7 @@
 
     update(s, dt) {
       const hs = hsOf(s);
-      const wind = Math.sin(s.t * 0.3) * 14 * hs;
+      const wind = Math.sin(s.t * 0.3) * 14 * hs + clamp((s.scrollV || 0) / 1500, -1, 1) * 120 * hs;
       for (const p of s.items) {
         const natX = wind * (0.5 + p.z * 0.5) + Math.sin(s.t * 0.9 + p.ph) * 10 * hs;
         const natY = (18 + p.z * 34) * hs;
@@ -286,6 +293,7 @@
         ctx.fill();
         ctx.restore();
       }
+      ctx.globalAlpha = 1;
     },
   };
 
@@ -310,7 +318,7 @@
 
     update(s, dt) {
       for (const p of s.items) {
-        p.x += (p.sp + clamp(s.speedX, -600, 600) * 0.03) * dt;
+        p.x += (p.sp + clamp(s.speedX, -600, 600) * 0.03 + clamp((s.scrollV || 0) / 1500, -1, 1) * 20) * dt;
         const m = p.rx * 1.4;
         if (p.x > s.w + m) p.x = -m;
         else if (p.x < -m) p.x = s.w + m;
@@ -321,24 +329,15 @@
       for (const p of s.items) {
         const cx = p.x + s.camX * p.depth * s.w;
         const cy = p.y + s.camY * p.depth * s.h * 0.5;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(1, p.ry / p.rx);
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.rx);
-        g.addColorStop(0, rgba(p.col, p.a));
-        g.addColorStop(1, rgba(p.col, 0));
-        ctx.fillStyle = g;
-        ctx.fillRect(-p.rx, -p.rx, p.rx * 2, p.rx * 2);
-        ctx.restore();
+        ctx.globalAlpha = p.a;
+        ctx.drawImage(M.glowSprite(p.col, 256), cx - p.rx, cy - p.ry, p.rx * 2, p.ry * 2);
       }
       if (s.pointerIn) {
         const R = 200;
-        const g = ctx.createRadialGradient(s.mx, s.my, 0, s.mx, s.my, R);
-        g.addColorStop(0, rgba(C.cream, 0.28));
-        g.addColorStop(1, rgba(C.cream, 0));
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, s.w, s.h);
+        ctx.globalAlpha = 0.28;
+        ctx.drawImage(M.glowSprite(C.cream, 256), s.mx - R, s.my - R, 2 * R, 2 * R);
       }
+      ctx.globalAlpha = 1;
     },
   };
 
@@ -381,16 +380,10 @@
     draw(s, ctx) {
       for (const p of s.items) {
         const r = p.r * (1 + 0.5 * p.fs);
-        const a = clamp(p.a * (1 + 2.2 * p.fs), 0, 0.55);
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-        g.addColorStop(0, rgba(p.col, a));
-        g.addColorStop(0.6, rgba(p.col, a * 0.7));
-        g.addColorStop(1, rgba(p.col, 0));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, TAU);
-        ctx.fill();
+        ctx.globalAlpha = clamp(p.a * (1 + 2.2 * p.fs), 0, 0.55);
+        ctx.drawImage(M.glowSprite(p.col, 128), p.x - r, p.y - r, 2 * r, 2 * r);
       }
+      ctx.globalAlpha = 1;
     },
   };
 
@@ -437,6 +430,7 @@
     },
 
     draw(s, ctx) {
+      ctx.lineWidth = 1.2;
       for (const p of s.items) {
         const t = p.age / p.life;
         const e = 1 - (1 - t) * (1 - t);
@@ -447,7 +441,6 @@
         ctx.fillStyle = rgba(p.col, a * 0.06);
         ctx.fill();
         ctx.strokeStyle = rgba(p.col, a);
-        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
     },
@@ -485,13 +478,14 @@
     },
 
     draw(s, ctx) {
+      ctx.fillStyle = "rgb(" + C.cream + ")";
       for (const p of s.items) {
-        const tw = 0.55 + 0.45 * Math.sin(s.t * 1.4 + p.ph);
-        ctx.fillStyle = rgba(C.cream, p.a * tw);
+        ctx.globalAlpha = p.a * (0.55 + 0.45 * Math.sin(s.t * 1.4 + p.ph));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, TAU);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
 
       if (!s.pointerIn) return;
 
@@ -512,8 +506,7 @@
           const b = near[j].p;
           const dd = Math.hypot(a.x - b.x, a.y - b.y);
           if (dd < 120) {
-            const alpha = (1 - dd / 120) * (1 - near[i].d / R) * 0.7;
-            ctx.strokeStyle = rgba(C.oak, alpha);
+            ctx.strokeStyle = rgba(C.oak, (1 - dd / 120) * (1 - near[i].d / R) * 0.7);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -573,11 +566,10 @@
 
     draw(s, ctx) {
       if (s.pointerIn) {
-        const g = ctx.createRadialGradient(s.mx, s.my, 0, s.mx, s.my, 220);
-        g.addColorStop(0, rgba(C.ember, 0.14));
-        g.addColorStop(1, rgba(C.ember, 0));
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, s.w, s.h);
+        const R = 220;
+        ctx.globalAlpha = 0.14;
+        ctx.drawImage(M.glowSprite(C.ember, 256), s.mx - R, s.my - R, 2 * R, 2 * R);
+        ctx.globalAlpha = 1;
       }
       for (const p of s.items) {
         ctx.fillStyle = rgba(p.col, p.base + p.fs * 0.7);
@@ -615,7 +607,7 @@
     dust: dustFx,
   };
 
-  /* ---------- Engine (one canvas per section) ---------- */
+  /* ---------- Engine (one canvas per section, created on demand) ---------- */
 
   function mount(section) {
     const fx = EFFECTS[section.dataset.scene];
@@ -638,15 +630,16 @@
       camX: 0,
       camY: 0,
       pointerIn: false,
-      lastMoveT: 0,
+      lastReal: -1e9,
       speedX: 0,
       speedY: 0,
+      scrollV: 0,
       acc: 0,
       items: [],
       seedArea: 0,
       emitAcc: 0,
       idle: 0,
-      visible: false,
+      visible: true,
       running: false,
       last: 0,
     };
@@ -659,41 +652,54 @@
 
     function step(dt) {
       s.t += dt;
+      const decay = Math.exp(-dt * 5);
+      s.speedX *= decay;
+      s.speedY *= decay;
+
+      // Touch screens: no mouse, so a virtual cursor drifts when the user is idle.
+      if (M.coarse && performance.now() - s.lastReal > 2500) {
+        s.pointerIn = true;
+        M.autoPointer(s, dt, s.w, s.h);
+      }
+
       const k = 1 - Math.exp(-dt * 2.2);
       const tx = s.pointerIn ? (s.mx / s.w) * 2 - 1 : 0;
       const ty = s.pointerIn ? (s.my / s.h) * 2 - 1 : 0;
       s.camX += (tx - s.camX) * k;
       s.camY += (ty - s.camY) * k;
-      const decay = Math.exp(-dt * 5);
-      s.speedX *= decay;
-      s.speedY *= decay;
+
+      s.scrollV = M.scrollVelocity();
       fx.update(s, dt);
     }
 
-    function frame(now) {
-      if (!s.visible) {
+    function loop(now) {
+      if (!s.visible || document.hidden) {
         s.running = false;
+        return;
+      }
+      if (M.frameInterval && now - s.last < M.frameInterval - 2) {
+        requestAnimationFrame(loop);
         return;
       }
       const dt = clamp((now - s.last) / 1000, 0, 0.05);
       s.last = now;
       step(dt);
       paint();
-      requestAnimationFrame(frame);
+      requestAnimationFrame(loop);
     }
 
     function ensureRunning() {
-      if (s.running || !s.visible) return;
+      if (s.running || !s.visible || document.hidden) return;
       s.running = true;
       s.last = performance.now();
-      requestAnimationFrame(frame);
+      requestAnimationFrame(loop);
     }
 
     function resize() {
       const r = section.getBoundingClientRect();
       s.w = Math.max(1, r.width);
       s.h = Math.max(1, r.height);
-      s.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      s.dpr = Math.min(window.devicePixelRatio || 1, M.maxDpr);
       canvas.width = Math.round(s.w * s.dpr);
       canvas.height = Math.round(s.h * s.dpr);
       if (!s.pointerIn) {
@@ -708,6 +714,12 @@
       paint();
     }
 
+    let resizeFrame = 0;
+    const scheduleResize = () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(resize);
+    };
+
     const localPoint = (e) => {
       const r = section.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
@@ -719,7 +731,7 @@
         const { x, y } = localPoint(e);
         const now = performance.now();
         if (s.pointerIn) {
-          const dt = Math.max(0.008, (now - s.lastMoveT) / 1000);
+          const dt = Math.max(0.008, (now - s.lastReal) / 1000);
           const vx = clamp((x - s.mx) / dt, -3000, 3000);
           const vy = clamp((y - s.my) / dt, -3000, 3000);
           s.speedX += (vx - s.speedX) * 0.4;
@@ -731,7 +743,7 @@
         s.mx = x;
         s.my = y;
         s.pointerIn = true;
-        s.lastMoveT = now;
+        s.lastReal = now;
         ensureRunning();
       },
       { passive: true }
@@ -750,6 +762,7 @@
       (e) => {
         if (!fx.press) return;
         const { x, y } = localPoint(e);
+        s.lastReal = performance.now();
         fx.press(s, x, y);
         ensureRunning();
       },
@@ -757,9 +770,9 @@
     );
 
     if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(resize).observe(section);
+      new ResizeObserver(scheduleResize).observe(section);
     } else {
-      window.addEventListener("resize", resize);
+      window.addEventListener("resize", scheduleResize);
     }
 
     if ("IntersectionObserver" in window) {
@@ -767,14 +780,31 @@
         s.visible = entries[0].isIntersecting;
         if (s.visible) ensureRunning();
       }).observe(section);
-    } else {
-      s.visible = true;
     }
 
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) ensureRunning();
+    });
+
     resize();
-    s.visible = true;
     ensureRunning();
   }
 
-  document.querySelectorAll("[data-scene]").forEach(mount);
+  // Create each canvas only when its section is about to scroll into view.
+  const sections = Array.from(document.querySelectorAll("[data-scene]"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          mount(entry.target);
+        });
+      },
+      { rootMargin: "250px 0px" }
+    );
+    sections.forEach((el) => io.observe(el));
+  } else {
+    sections.forEach(mount);
+  }
 })();

@@ -252,3 +252,71 @@ if (form) {
 /* ---------- Footer year ---------- */
 const yearEl = $("#year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ---------- Scroll parallax on photos (data-parallax) ---------- */
+// Each photo drifts gently against the scroll. The photo is scaled up in
+// CSS, so its edges never show, and the drift is capped to stay inside.
+const reduceMotionPref = window.matchMedia("(prefers-reduced-motion: reduce)");
+const parallaxEls = reduceMotionPref.matches ? [] : $$("[data-parallax]");
+let parallaxTick = false;
+const updateParallax = () => {
+  parallaxTick = false;
+  const vh = window.innerHeight;
+  parallaxEls.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -120 || r.top > vh + 120) return; // off screen: skip
+    const speed = parseFloat(el.dataset.parallax) || 0.06;
+    const offset = r.top + r.height / 2 - vh / 2;
+    const max = r.height * 0.05;
+    const y = Math.max(-max, Math.min(max, -offset * speed));
+    el.style.translate = `0 ${y.toFixed(1)}px`;
+  });
+};
+if (parallaxEls.length) {
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!parallaxTick) {
+        parallaxTick = true;
+        requestAnimationFrame(updateParallax);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", () => {
+    if (!parallaxTick) {
+      parallaxTick = true;
+      requestAnimationFrame(updateParallax);
+    }
+  });
+  updateParallax();
+}
+
+/* ---------- Count-up numbers in the stats bar ---------- */
+// Each number counts up once when it scrolls into view. Numbers are read
+// from the first text node, so "220 m²" still works.
+if (!reduceMotionPref.matches && "IntersectionObserver" in window) {
+  const countIO = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        countIO.unobserve(entry.target);
+        const node = entry.target.firstChild;
+        if (!node || node.nodeType !== Node.TEXT_NODE) return;
+        const target = parseInt(node.textContent, 10);
+        if (Number.isNaN(target)) return;
+        const start = performance.now();
+        const duration = 1400;
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          node.textContent = String(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    },
+    { threshold: 0.6 }
+  );
+  $$(".stat__num").forEach((el) => countIO.observe(el));
+}

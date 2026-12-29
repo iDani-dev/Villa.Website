@@ -111,6 +111,35 @@
       </div>
     </section>
 
+    <!-- Walk-through: scroll to step through the villa, window by window -->
+    <section class="tour" id="tour" aria-label="Walk through the villa" data-tour>
+      <div class="tour__sticky">
+        <div class="tour__stage">
+          <figure class="tour__frame" style="--i:1; --u:1" data-on><img src="images/tour/tour-1-exterior-dusk.webp" alt="" width="800" height="537" decoding="async" /></figure>
+          <figure class="tour__frame" style="--i:2"><img src="images/tour/tour-2-living-windows.webp" alt="" width="800" height="449" decoding="async" /></figure>
+          <figure class="tour__frame" style="--i:3"><img src="images/tour/tour-3-fireplace.webp" alt="" width="643" height="360" decoding="async" /></figure>
+          <figure class="tour__frame" style="--i:4"><img src="images/tour/tour-4-bedroom-view.webp" alt="" width="683" height="1024" decoding="async" /></figure>
+          <figure class="tour__frame" style="--i:5"><img src="images/tour/tour-5-glass-hall.webp" alt="" width="1024" height="1024" decoding="async" /></figure>
+          <figure class="tour__frame" style="--i:6"><img src="images/tour/tour-6-pool-terrace.webp" alt="" width="800" height="600" decoding="async" /></figure>
+        </div>
+        <div class="tour__shade" aria-hidden="true"></div>
+        <div class="container tour__top">
+          <p class="eyebrow" data-i18n="tour_eyebrow">Walk-through</p>
+          <h2 data-i18n="tour_h2">Step inside, one window at a time.</h2>
+        </div>
+        <div class="container tour__captions">
+          <div class="tour__caption is-active"><span class="tour__count">01 / 06</span><h3 data-i18n="tour_1_t">The villa at dusk</h3><p data-i18n="tour_1_p">Warm light in the windows as the mountain air turns cold.</p></div>
+          <div class="tour__caption"><span class="tour__count">02 / 06</span><h3 data-i18n="tour_2_t">The living room</h3><p data-i18n="tour_2_p">Tall glass, timber beams, and the Šar range in every frame.</p></div>
+          <div class="tour__caption"><span class="tour__count">03 / 06</span><h3 data-i18n="tour_3_t">By the fire</h3><p data-i18n="tour_3_p">A stone hearth to sit beside after a day in the snow.</p></div>
+          <div class="tour__caption"><span class="tour__count">04 / 06</span><h3 data-i18n="tour_4_t">The bedroom</h3><p data-i18n="tour_4_p">Wake up to the mountain ridge framed by the window.</p></div>
+          <div class="tour__caption"><span class="tour__count">05 / 06</span><h3 data-i18n="tour_5_t">The glass hall</h3><p data-i18n="tour_5_p">A view from every room, framed by warm wood.</p></div>
+          <div class="tour__caption"><span class="tour__count">06 / 06</span><h3 data-i18n="tour_6_t">The terrace</h3><p data-i18n="tour_6_p">Outdoor space to watch the sun leave the mountains.</p></div>
+        </div>
+        <p class="tour__hint" data-i18n="tour_hint">Keep scrolling</p>
+        <div class="tour__bar" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
     <!-- Stats -->
     <section class="section stats">
       <div class="container stats__grid">
@@ -174,7 +203,7 @@
         </header>
         <div class="stay__grid">
           <article class="stay-card reveal">
-            <img src="images/bedroom.svg" alt="Placeholder photo of the bedroom suite" />
+            <img data-parallax="0.06" src="images/bedroom.svg" alt="Placeholder photo of the bedroom suite" />
             <div class="stay-card__body">
               <h3 data-i18n="stay_1_h">Master Chalet</h3>
               <p data-i18n="stay_1_p">King bed, brick alcove, and a window seat facing the pines. Sleeps 2.</p>
@@ -185,7 +214,7 @@
             </div>
           </article>
           <article class="stay-card reveal" style="--d:100ms">
-            <img src="images/living.svg" alt="Placeholder photo of the living room" />
+            <img data-parallax="0.06" src="images/living.svg" alt="Placeholder photo of the living room" />
             <div class="stay-card__body">
               <h3 data-i18n="stay_2_h">The Loft</h3>
               <p data-i18n="stay_2_p">Open mezzanine with a double and a sofa bed. Warm timber everywhere. Sleeps 3.</p>
@@ -196,7 +225,7 @@
             </div>
           </article>
           <article class="stay-card reveal" style="--d:200ms">
-            <img src="images/kitchen.svg" alt="Placeholder photo of the kitchen" />
+            <img data-parallax="0.06" src="images/kitchen.svg" alt="Placeholder photo of the kitchen" />
             <div class="stay-card__body">
               <h3 data-i18n="stay_3_h">Garden Suite</h3>
               <p data-i18n="stay_3_p">Ground-floor suite opening onto the terrace and herb garden. Sleeps 4.</p>
@@ -219,12 +248,12 @@
           <p data-i18n-html="gal_p">Placeholder images — swap these for real photography in the <code>images/</code> folder.</p>
         </header>
         <div class="gallery__grid">
-          <figure class="gallery__item reveal-scale"><img src="images/villa.svg" alt="Placeholder: villa exterior" /><figcaption data-i18n="gal_1">Exterior</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:80ms"><img src="images/living.svg" alt="Placeholder: living room" /><figcaption data-i18n="gal_2">Living room</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:120ms"><img src="images/bedroom.svg" alt="Placeholder: bedroom" /><figcaption data-i18n="gal_3">Bedroom</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:160ms"><img src="images/kitchen.svg" alt="Placeholder: kitchen" /><figcaption data-i18n="gal_4">Kitchen</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:200ms"><img src="images/bath.svg" alt="Placeholder: bath" /><figcaption data-i18n="gal_5">Bath &amp; sauna</figcaption></figure>
-          <figure class="gallery__item reveal-scale" style="--d:240ms"><img src="images/terrace.svg" alt="Placeholder: terrace" /><figcaption data-i18n="gal_6">Terrace</figcaption></figure>
+          <figure class="gallery__item reveal-scale"><img data-parallax="0.06" src="images/villa.svg" alt="Placeholder: villa exterior" /><figcaption data-i18n="gal_1">Exterior</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:80ms"><img data-parallax="0.06" src="images/living.svg" alt="Placeholder: living room" /><figcaption data-i18n="gal_2">Living room</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:120ms"><img data-parallax="0.06" src="images/bedroom.svg" alt="Placeholder: bedroom" /><figcaption data-i18n="gal_3">Bedroom</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:160ms"><img data-parallax="0.06" src="images/kitchen.svg" alt="Placeholder: kitchen" /><figcaption data-i18n="gal_4">Kitchen</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:200ms"><img data-parallax="0.06" src="images/bath.svg" alt="Placeholder: bath" /><figcaption data-i18n="gal_5">Bath &amp; sauna</figcaption></figure>
+          <figure class="gallery__item reveal-scale" style="--d:240ms"><img data-parallax="0.06" src="images/terrace.svg" alt="Placeholder: terrace" /><figcaption data-i18n="gal_6">Terrace</figcaption></figure>
         </div>
       </div>
     </section>
@@ -424,9 +453,11 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/scenery.js"></script>
-  <script src="js/sections.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/scenery.js"></script>
+  <script defer src="js/tour.js"></script>
+  <script defer src="js/sections.js"></script>
 </body>
 </html>
