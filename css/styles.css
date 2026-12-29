@@ -526,3 +526,7 @@ em { font-style: italic; color: var(--brick); }
 /* Skip painting sections that are far off screen (big speed-up on load). */
 .section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .hero, .tour { content-visibility: visible; }
+
+.footer__credit { color: var(--oak); font-weight: 600; letter-spacing: .02em; }
+
+.photo-credit { max-width: 90ch; margin: 18px auto 0; padding: 0 var(--gut); text-align: center; font-size: .75rem; line-height: 1.5; color: rgba(246,240,228,.5); }

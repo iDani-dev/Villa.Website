@@ -27,16 +27,32 @@
   // Last values written, so we only touch the DOM when something changed.
   const cache = frames.map(() => ({ u: -1, dim: -1, on: null }));
   let active = -1;
-  let ticking = false;
+  // Eased progress: the frames follow a smoothed value, not the raw scroll.
+  // A trackpad sends many small, uneven scroll events; easing them removes
+  // the jerk and keeps the walk-through gliding after the fingers lift.
+  let target = 0;
+  let cur = 0;
+  let settling = false;
+  const EASE = 0.1;
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-  function render() {
-    ticking = false;
-
+  function measure() {
     const range = tour.offsetHeight - sticky.offsetHeight;
     const rect = tour.getBoundingClientRect();
-    const p = range > 0 ? clamp01(-rect.top / range) : 0;
+    target = range > 0 ? clamp01(-rect.top / range) : 0;
+  }
+
+  function step() {
+    settling = false;
+    cur += (target - cur) * EASE;
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    else settling = true;
+    render(cur);
+    if (settling) requestAnimationFrame(step);
+  }
+
+  function render(p) {
     // x runs from 0 (first photo) to N-1 (last photo).
     const x = p * (N - 1);
 
@@ -74,12 +90,16 @@
   }
 
   function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(render);
+    measure();
+    if (!settling) {
+      settling = true;
+      requestAnimationFrame(step);
+    }
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
-  render();
+  measure();
+  cur = target;
+  render(cur);
 })();
