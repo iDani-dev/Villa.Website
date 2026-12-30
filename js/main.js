@@ -53,7 +53,20 @@ const onScroll = () => {
   const pct = h > 0 ? (y / h) * 100 : 0;
   if (progress) progress.style.width = pct + "%";
 };
-window.addEventListener("scroll", onScroll, { passive: true });
+// Batch the header and progress-bar update into one frame per scroll burst.
+let headerTick = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (headerTick) return;
+    headerTick = true;
+    requestAnimationFrame(() => {
+      headerTick = false;
+      onScroll();
+    });
+  },
+  { passive: true }
+);
 onScroll();
 
 /* ---------- Hero parallax ---------- */
@@ -262,15 +275,17 @@ let parallaxTick = false;
 const updateParallax = () => {
   parallaxTick = false;
   const vh = window.innerHeight;
-  parallaxEls.forEach((el) => {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < -120 || r.top > vh + 120) return; // off screen: skip
+  // Read every position first, then write every style. Interleaving the
+  // two would recalculate the layout once per photo, every frame.
+  const reads = parallaxEls.map((el) => ({ el, r: el.getBoundingClientRect() }));
+  for (const { el, r } of reads) {
+    if (r.bottom < -120 || r.top > vh + 120) continue; // off screen: skip
     const speed = parseFloat(el.dataset.parallax) || 0.06;
     const offset = r.top + r.height / 2 - vh / 2;
     const max = r.height * 0.05;
     const y = Math.max(-max, Math.min(max, -offset * speed));
     el.style.translate = `0 ${y.toFixed(1)}px`;
-  });
+  }
 };
 if (parallaxEls.length) {
   window.addEventListener(

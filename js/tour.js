@@ -3,12 +3,14 @@
    Scroll-driven walk-through of the villa.
 
    The section is tall, and its inner stage sticks to the screen. As the
-   visitor scrolls, each photo "opens" like a window: a rectangle that
-   grows from the centre, then settles with a slow zoom. The previous
-   photo dims, and the caption and progress bar follow along.
+   visitor scrolls, each photo "opens" like a window: it grows from the
+   centre, then settles with a slow zoom. The previous photo dims, and
+   the caption and progress bar follow along.
 
-   Everything is driven by scroll position, so it works the same with a
-   mouse wheel, a trackpad, or a finger on a phone.
+   Performance: one frame loop, capped at 60 fps (30 on weaker devices).
+   Every frame reads the layout first, then writes only what changed.
+   The window opening uses transform and opacity only (no clip-path),
+   which the graphics hardware handles without repainting the photo.
    Reduced motion: the stylesheet shows the photos as a static gallery.
    ===================================================================== */
 (function () {
@@ -24,33 +26,28 @@
   const N = frames.length;
   if (!sticky || N < 2) return;
 
-  // Last values written, so we only touch the DOM when something changed.
+  // Last values written, so only the changes reach the browser.
   const cache = frames.map(() => ({ u: -1, dim: -1, on: null }));
   let active = -1;
-  // Eased progress: the frames follow a smoothed value, not the raw scroll.
-  // A trackpad sends many small, uneven scroll events; easing them removes
-  // the jerk and keeps the walk-through gliding after the fingers lift.
+  let lastP = -1;
   let target = 0;
   let cur = 0;
-  let settling = false;
-  const EASE = 0.1;
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-  function measure() {
+  const engine = M.loop((now, dt) => {
+    // READS: all layout values first.
     const range = tour.offsetHeight - sticky.offsetHeight;
     const rect = tour.getBoundingClientRect();
     target = range > 0 ? clamp01(-rect.top / range) : 0;
-  }
 
-  function step() {
-    settling = false;
-    cur += (target - cur) * EASE;
-    if (Math.abs(target - cur) < 0.0005) cur = target;
-    else settling = true;
+    cur = M.ease(cur, target, dt, 9);
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+
+    // WRITES
     render(cur);
-    if (settling) requestAnimationFrame(step);
-  }
+    return cur !== target;
+  });
 
   function render(p) {
     // x runs from 0 (first photo) to N-1 (last photo).
@@ -86,20 +83,15 @@
       active = idx;
     }
 
-    sticky.style.setProperty("--p", p.toFixed(4));
-  }
-
-  function onScroll() {
-    measure();
-    if (!settling) {
-      settling = true;
-      requestAnimationFrame(step);
+    if (Math.abs(p - lastP) > 0.0005) {
+      sticky.style.setProperty("--p", p.toFixed(4));
+      lastP = p;
     }
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  measure();
-  cur = target;
-  render(cur);
+  window.addEventListener("scroll", () => engine.start(), { passive: true });
+  window.addEventListener("resize", () => engine.start());
+
+  cur = 0;
+  engine.start();
 })();

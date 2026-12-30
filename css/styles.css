@@ -47,16 +47,6 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 ul { list-style: none; padding: 0; }
 
-/* Subtle paper grain over everything (anti-flat / anti-AI-slop) */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: .05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* ---------- Layout helpers ---------- */
 .container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
@@ -439,14 +429,15 @@ em { font-style: italic; color: var(--brick); }
   position: absolute; inset: 0; margin: 0; overflow: hidden;
   z-index: var(--i, 1);
   visibility: hidden;
-  clip-path: inset(calc((1 - var(--u, 0)) * 50%) round calc((1 - var(--u, 0)) * 28px));
-  will-change: clip-path;
+  /* Opens like a window: scale and fade only, so the GPU does the work. */
+  transform: scale(calc(0.62 + 0.38 * var(--u, 0)));
+  opacity: var(--u, 0);
+  will-change: transform, opacity;
 }
 .tour__frame[data-on] { visibility: visible; }
 .tour__frame img {
   display: block; width: 100%; height: 100%; object-fit: cover;
-  transform: scale(calc(1.22 - 0.22 * var(--u, 1)));
-  will-change: transform;
+  transform: scale(1.08);
 }
 .tour__frame::after {
   content: ""; position: absolute; inset: 0; background: #17120e;

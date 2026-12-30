@@ -239,13 +239,15 @@
           vx: 0,
           vy: 0,
           z,
-          len: 6 + z * 9,
-          wid: 1.4 + z * 1.0,
+          len: 9 + z * 9,
           ang: rand(0, TAU),
           spin: rand(-2.2, 2.2),
+          flip: rand(0, TAU),
+          flipSpd: rand(1.5, 3.2),
           ph: rand(0, TAU),
-          a: 0.5 + z * 0.45,
+          a: 0.55 + z * 0.4,
           col: Math.random() < 0.55 ? C.fir : C.sage,
+          sprig: Math.random() < 0.35 ? 1 : 0,
         });
       }
     },
@@ -269,6 +271,7 @@
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         p.ang += (p.spin + Math.sin(s.t * 2 + p.ph) * 0.8) * dt;
+        p.flip += p.flipSpd * dt;
 
         if (p.y > s.h + 20 || p.y < -s.h * 0.5) {
           p.y = -10 - rand(0, s.h * 0.15);
@@ -282,15 +285,19 @@
     },
 
     draw(s, ctx) {
+      // Each needle is a pre-drawn sprite. It tumbles as it falls: the
+      // width squeezes in and out, which reads as turning in the air.
       for (const p of s.items) {
+        const img = M.needleSprite(p.col, p.sprig);
+        const w = p.len * 2.6;
+        const h = w * (22 / 56);
+        const squeeze = 0.35 + 0.65 * Math.abs(Math.cos(p.flip));
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.ang);
+        ctx.scale(squeeze, 1);
         ctx.globalAlpha = p.a;
-        ctx.fillStyle = rgba(p.col, 1);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.len, p.wid, 0, 0, TAU);
-        ctx.fill();
+        ctx.drawImage(img, -w / 2, -h / 2, w, h);
         ctx.restore();
       }
       ctx.globalAlpha = 1;

@@ -29,8 +29,8 @@
 
   // Mountain layers, far to near.
   const LAYERS = [
-    { depth: 0.02, base: 0.6, amp: 0.12, fill: "rgba(246,240,228,0.10)", rim: null, f: [1.7, 4.1, 9.3], p: [0.7, 2.9, 4.4] },
-    { depth: 0.05, base: 0.72, amp: 0.1, fill: "rgba(46,38,32,0.45)", rim: "rgba(190,96,62,0.55)", f: [1.2, 3.3, 7.7], p: [2.2, 0.3, 5.1] },
+    { depth: 0.02, base: 0.6, amp: 0.13, sar: { shift: 0, scale: 1 }, fill: "rgba(246,240,228,0.10)", rim: null, f: [1.7, 4.1, 9.3], p: [0.7, 2.9, 4.4] },
+    { depth: 0.05, base: 0.72, amp: 0.1, sar: { shift: 0.09, scale: 0.7 }, fill: "rgba(46,38,32,0.45)", rim: "rgba(190,96,62,0.55)", f: [1.2, 3.3, 7.7], p: [2.2, 0.3, 5.1] },
     { depth: 0.1, base: 0.86, amp: 0.07, fill: "rgba(31,24,20,0.78)", rim: null, f: [0.9, 2.6, 6.1], p: [4.0, 1.1, 2.6], pines: true },
   ];
   const NEAR = LAYERS[LAYERS.length - 1];
@@ -76,10 +76,16 @@
   // Height of a ridge at horizontal position x (unshifted px).
   function ridgeY(L, x) {
     const u = x / s.w;
-    const a = 1 - Math.abs(Math.sin(TAU * L.f[0] * u + L.p[0]));
-    const b = 1 - Math.abs(Math.sin(TAU * L.f[1] * u + L.p[1]));
-    const c = 1 - Math.abs(Math.sin(TAU * L.f[2] * u + L.p[2]));
-    const v = 0.55 * a + 0.3 * b + 0.15 * c;
+    let v;
+    if (L.sar) {
+      // Far and middle ridges follow the real Šar Mountains skyline.
+      v = M.sarRidge(u, L.sar.shift, L.sar.scale);
+    } else {
+      const a = 1 - Math.abs(Math.sin(TAU * L.f[0] * u + L.p[0]));
+      const b = 1 - Math.abs(Math.sin(TAU * L.f[1] * u + L.p[1]));
+      const c = 1 - Math.abs(Math.sin(TAU * L.f[2] * u + L.p[2]));
+      v = 0.55 * a + 0.3 * b + 0.15 * c;
+    }
     return s.h * L.base - s.h * L.amp * v;
   }
 

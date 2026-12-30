@@ -1,10 +1,14 @@
 /* =====================================================================
    Vila Brezovica — showcase.js
-   Right after the hero, the page falls back into a drawn mountain
-   landscape. Then four photos of the villa open one after another, and
-   the caption words appear as the visitor scrolls.
+   Right after the hero, the page falls back into a drawn landscape of
+   the Šar Mountains: the real ridge profile, with Titov Vrv and its
+   neighbours, sharp Ljuboten, and the forest below. Then four photos of
+   the villa open one after another, and the caption words appear as the
+   visitor scrolls.
 
-   Pinned and scroll-driven. The mountains are drawn once, in SVG.
+   Performance: one frame loop, capped at 60 fps (30 on weaker devices).
+   Each frame reads the layout first, then writes only the values that
+   changed.
    Reduced motion: the stylesheet shows the photos and text plainly.
    ===================================================================== */
 (function () {
@@ -30,26 +34,31 @@
     return t * t * (3 - 2 * t);
   };
 
-  /* ---------- Mountains (drawn in SVG, deterministic) ---------- */
-  function ridge(seed, base, amp, step) {
-    let d = "M0 900 L0 " + base.toFixed(1);
-    for (let x = 0; x <= 1600; x += step) {
-      const y =
-        base -
-        amp * (0.55 * Math.sin(x * 0.0061 + seed) + 0.3 * Math.sin(x * 0.0173 + seed * 2.1) + 0.15 * Math.sin(x * 0.041 + seed * 3.3));
-      d += " L" + x + " " + y.toFixed(1);
+  /* ---------- Mountains: the Šar ridge, drawn in SVG ---------- */
+  // Each ridge is a path along the real profile (M.sarRidge). Higher
+  // values are closer to the summits. The three layers sit at different
+  // depths and move at different speeds as you scroll.
+  function ridgePath(shift, scale, baseY, topY) {
+    const W = 1600;
+    const yOf = (u) => baseY - M.sarRidge(u, shift, scale) * (baseY - topY);
+    let d = "M0 900 L0 " + yOf(0).toFixed(1);
+    const steps = 320;
+    for (let i = 1; i <= steps; i++) {
+      const u = i / steps;
+      d += " L" + (u * W).toFixed(1) + " " + yOf(u).toFixed(1);
     }
     return d + " L1600 900 Z";
   }
 
-  function pines(seed, base) {
+  // Forest band along the foot of the ridge: a row of pine silhouettes.
+  function pineBand(baseY) {
     let d = "";
-    let s = seed;
+    let s = 7;
     const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-    for (let x = -10; x < 1620; x += 18 + rnd() * 16) {
-      const h = 70 + rnd() * 90;
-      const w = 12 + rnd() * 8;
-      d += "M" + x.toFixed(1) + " " + (base - h).toFixed(1) + " L" + (x - w).toFixed(1) + " " + base + " L" + (x + w).toFixed(1) + " " + base + " Z ";
+    for (let x = -10; x < 1620; x += 16 + rnd() * 14) {
+      const h = 60 + rnd() * 80;
+      const w = 11 + rnd() * 7;
+      d += "M" + x.toFixed(1) + " " + (baseY - h).toFixed(1) + " L" + (x - w).toFixed(1) + " " + baseY + " L" + (x + w).toFixed(1) + " " + baseY + " Z ";
     }
     return d;
   }
@@ -59,16 +68,16 @@
       '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
       "<defs>" +
       '<linearGradient id="scSnow" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#f1f5f8"/><stop offset=".28" stop-color="#c3cfd8"/><stop offset=".55" stop-color="#5b6672"/><stop offset="1" stop-color="#2d343b"/>' +
+      '<stop offset="0" stop-color="#f1f5f8"/><stop offset=".3" stop-color="#c3cfd8"/><stop offset=".6" stop-color="#5b6672"/><stop offset="1" stop-color="#2d343b"/>' +
       "</linearGradient>" +
       '<linearGradient id="scMid" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#4a5560"/><stop offset="1" stop-color="#262d33"/>' +
+      '<stop offset="0" stop-color="#4a5560"/><stop offset="1" stop-color="#252c32"/>' +
       "</linearGradient>" +
       "</defs>" +
-      '<path class="layer" data-depth="1" fill="url(#scSnow)" d="' + ridge(0.7, 560, 230, 20) + '"/>' +
-      '<path class="layer" data-depth="2" fill="url(#scMid)" d="' + ridge(2.4, 660, 170, 18) + '"/>' +
-      '<path class="layer" data-depth="3" fill="#1d2429" d="' + ridge(4.1, 760, 90, 16) + '"/>' +
-      '<path class="layer" data-depth="4" fill="#15191d" d="' + pines(7, 880) + '"/>' +
+      '<path class="layer" data-depth="1" fill="url(#scSnow)" d="' + ridgePath(0, 1, 560, 110) + '"/>' +
+      '<path class="layer" data-depth="2" fill="url(#scMid)" d="' + ridgePath(0.09, 0.72, 660, 330) + '"/>' +
+      '<path class="layer" data-depth="3" fill="#1c2327" d="' + ridgePath(0.2, 0.36, 760, 560) + '"/>' +
+      '<path class="layer" data-depth="4" fill="#12161a" d="' + pineBand(860) + '"/>' +
       "</svg>";
   }
 
@@ -96,30 +105,52 @@
       });
       return list;
     });
+    // Remember the last values, so unchanged words are not written again.
+    wordLast = words.map((list) => list.map(() => -1));
   }
+
+  let wordLast = [];
+  const frameLast = frames.map(() => ({ op: -1, t: "", z: "" }));
+  const numLast = nums.map(() => -1);
+  let barLast = -1;
+  let mountLast = -1;
   splitWords();
+
   document.addEventListener("languagechange:vb", () => {
     splitWords();
-    render(cur);
+    engine.start();
   });
 
-  /* ---------- Scroll-driven render ---------- */
-  let target = 0, cur = 0, running = false;
+  /* ---------- Frame loop ---------- */
+  let target = 0, cur = 0;
 
-  function measure() {
+  const engine = M.loop((now, dt) => {
+    // READS: layout values first, once per frame.
     const range = root.offsetHeight - sticky.offsetHeight;
     const rect = root.getBoundingClientRect();
     target = range > 0 ? clamp01(-rect.top / range) : 0;
-  }
+
+    // Ease toward the scroll position, frame-rate independent.
+    cur = M.ease(cur, target, dt, 10);
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+
+    // WRITES
+    render(cur);
+    return cur !== target;
+  });
 
   function render(p) {
     const x = p * N; // runs from 0 to N across the whole section
 
     if (mountains) {
-      mountains.style.opacity = smooth(0, 0.1, p).toFixed(3);
+      const op = smooth(0, 0.1, p);
+      if (Math.abs(op - mountLast) > 0.002) {
+        mountains.style.opacity = op.toFixed(3);
+        mountLast = op;
+      }
       depthLayers.forEach((el) => {
         const d = parseFloat(el.dataset.depth) || 1;
-        el.style.transform = "translate3d(0," + (p * d * -18).toFixed(2) + "px,0)";
+        el.style.transform = "translate3d(0," + (p * d * -18).toFixed(1) + "px,0)";
       });
     }
 
@@ -128,49 +159,55 @@
       const enter = smooth(0, 0.42, local);
       const exit = smooth(0.72, 1, local);
       const frame = frames[i];
-      frame.style.opacity = (enter * (1 - exit * 0.9)).toFixed(3);
-      frame.style.transform =
-        "translate3d(0," + ((1 - enter) * 7).toFixed(2) + "%,0) scale(" + (1.06 - 0.06 * enter).toFixed(4) + ")";
-      frame.style.zIndex = local > 0 && local < 1 ? "2" : "1";
-      const img = frame.firstElementChild;
-      if (img) img.style.transform = "scale(" + (1 + 0.04 * (1 - local)).toFixed(4) + ")";
+      const fl = frameLast[i];
 
-      // The slide number belongs to its slide, so it fades with the caption.
-      if (nums[i]) nums[i].style.opacity = (enter * (1 - smooth(0.8, 1, local))).toFixed(3);
+      const op = enter * (1 - exit * 0.9);
+      if (Math.abs(op - fl.op) > 0.002) {
+        frame.style.opacity = op.toFixed(3);
+        fl.op = op;
+      }
+      const t = "translate3d(0," + ((1 - enter) * 7).toFixed(2) + "%,0) scale(" + (1.06 - 0.06 * enter).toFixed(4) + ")";
+      if (t !== fl.t) {
+        frame.style.transform = t;
+        fl.t = t;
+      }
+      const z = local > 0 && local < 1 ? "2" : "1";
+      if (z !== fl.z) {
+        frame.style.zIndex = z;
+        fl.z = z;
+      }
 
+      // The slide number fades in with its own slide.
+      const numOp = enter * (1 - smooth(0.8, 1, local));
+      if (nums[i] && Math.abs(numOp - numLast[i]) > 0.002) {
+        nums[i].style.opacity = numOp.toFixed(3);
+        numLast[i] = numOp;
+      }
+
+      // Caption words, one by one. Only words whose value changed are written.
       const ws = words[i] || [];
+      if (!ws.length) continue;
       const fadeOut = 1 - smooth(0.8, 1, local);
-      const total = ws.length || 1;
-      for (let k = 0; k < ws.length; k++) {
+      const total = ws.length;
+      for (let k = 0; k < total; k++) {
         const o = local <= 0 ? 0 : clamp01((local - (0.12 + 0.5 * (k / total))) / 0.12) * fadeOut;
-        ws[k].style.opacity = o.toFixed(3);
-        ws[k].style.transform = "translate3d(0," + ((1 - o) * 0.4).toFixed(3) + "em,0)";
+        if (Math.abs(o - wordLast[i][k]) > 0.01 || (o === 0 && wordLast[i][k] !== 0)) {
+          ws[k].style.opacity = o.toFixed(3);
+          ws[k].style.transform = "translate3d(0," + ((1 - o) * 0.4).toFixed(3) + "em,0)";
+          wordLast[i][k] = o;
+        }
       }
     }
 
-    if (bar) bar.style.setProperty("--p", p.toFixed(4));
-  }
-
-  function frame() {
-    cur += (target - cur) * 0.14;
-    if (Math.abs(target - cur) < 0.0004) cur = target;
-    render(cur);
-    if (cur !== target) requestAnimationFrame(frame);
-    else running = false;
-  }
-
-  function kick() {
-    measure();
-    if (!running) {
-      running = true;
-      requestAnimationFrame(frame);
+    if (bar && Math.abs(p - barLast) > 0.001) {
+      bar.style.setProperty("--p", p.toFixed(4));
+      barLast = p;
     }
   }
 
-  window.addEventListener("scroll", kick, { passive: true });
-  window.addEventListener("resize", kick);
+  window.addEventListener("scroll", () => engine.start(), { passive: true });
+  window.addEventListener("resize", () => engine.start());
 
-  measure();
-  cur = target;
-  render(cur);
+  cur = 0;
+  engine.start();
 })();
