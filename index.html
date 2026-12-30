@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="fonts/fonts.css" />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/features.css" />
 </head>
-<body id="top" data-page="index">
+<body class="intro-on" id="top" data-page="index">
 
   <!-- Scroll progress -->
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -45,6 +46,21 @@
   </header>
 
   <main>
+    <!-- Intro: white snow melts away and the villa rises out of it -->
+    <section class="intro" data-intro aria-label="Welcome">
+      <div class="intro__sticky">
+        <div class="intro__photo" aria-hidden="true"><img src="images/tour/tour-1-exterior-dusk.webp" alt="" width="800" height="537" decoding="async" /></div>
+        <div class="intro__veil" aria-hidden="true"></div>
+        <canvas class="intro__snow" aria-hidden="true"></canvas>
+        <div class="intro__label">
+          <p class="eyebrow" data-i18n="in_eyebrow">Vilë malore · Malet e Sharrit</p>
+          <p class="intro__name" aria-hidden="true">Vila Brezovica</p>
+          <p class="intro__hint" data-i18n="in_hint">Lëviz ngadalë për të hyrë</p>
+        </div>
+        <a class="intro__skip" href="#hero" data-i18n="in_skip">Kalo hyrjen</a>
+      </div>
+    </section>
+
     <!-- Hero -->
     <section class="hero" id="hero">
       <div class="hero__media" id="heroMedia" aria-hidden="true"></div>
@@ -84,6 +100,26 @@
     </div>
 
     <!-- About -->
+    <!-- Showcase: the page falls back into the drawn mountains, then the villa opens up -->
+    <section class="showcase" data-showcase aria-label="Views of the villa">
+      <div class="showcase__sticky">
+        <div class="showcase__mountains" data-mountains aria-hidden="true"></div>
+        <div class="showcase__frames">
+          <figure class="showcase__frame"><img src="images/tour/tour-2-living-windows.webp" alt="Living room with tall windows" width="800" height="449" decoding="async" /></figure>
+          <figure class="showcase__frame"><img src="images/photos/bedroom-mountain-window.webp" alt="Bedroom with a view of the mountains" width="1000" height="1000" decoding="async" /></figure>
+          <figure class="showcase__frame"><img src="images/tour/tour-5-glass-hall.webp" alt="Glass hall with snowy views" width="1024" height="1024" decoding="async" /></figure>
+          <figure class="showcase__frame"><img src="images/photos/terrace-snow.webp" alt="Wooden terrace above the pines" width="800" height="449" decoding="async" /></figure>
+        </div>
+        <div class="showcase__caps">
+          <div class="showcase__cap"><span class="showcase__num">01 / 04</span><h3 data-i18n="sc_1_h">Dru, gur dhe borë</h3><p data-i18n="sc_1_p">Një dhomë dielli që hapet nga kreshta, me vatër guri dhe trarë druri mbi kokë.</p></div>
+          <div class="showcase__cap"><span class="showcase__num">02 / 04</span><h3 data-i18n="sc_2_h">Zgjohu me kreshtën</h3><p data-i18n="sc_2_p">Dritarja e dhomës së gjumit kornizon majat, kështu që pamja e parë e ditës është mali.</p></div>
+          <div class="showcase__cap"><span class="showcase__num">03 / 04</span><h3 data-i18n="sc_3_h">Xhami, dru dhe dritë</h3><p data-i18n="sc_3_p">Dritaret e larta lënë dritën e borës të hyjë, dhe korridori mbetet i ngrohtë edhe në mëngjesin më të ftohtë.</p></div>
+          <div class="showcase__cap"><span class="showcase__num">04 / 04</span><h3 data-i18n="sc_4_h">Tarraca mbi pishat</h3><p data-i18n="sc_4_p">Kafe jashtë në agim, me borë mbi maja dhe askush tjetër në horizont.</p></div>
+        </div>
+        <div class="showcase__bar"><span></span></div>
+      </div>
+    </section>
+
     <section class="section about" id="about" data-scene="embers">
       <div class="container about__grid">
         <div class="about__text reveal">
@@ -286,6 +322,33 @@
     </section>
 
     <!-- Reserve -->
+    <!-- Availability: pick dates on the calendar to see if the villa is free -->
+    <section class="section availability" id="availability">
+      <div class="container avail__grid">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="av_eyebrow">Disponueshmëria</p>
+          <h2 data-i18n="av_h2">Kontrolloni datat fillimisht.</h2>
+          <p data-i18n="av_p">Zgjidhni ditën e hyrjes dhe ditën e daljes për të parë nëse vila është e lirë. Pastaj dërgoni kërkesën me një klik.</p>
+          <ul class="avail__legend">
+            <li><span class="dot dot--free"></span><span data-i18n="av_free">E lirë</span></li>
+            <li><span class="dot dot--booked"></span><span data-i18n="av_booked">E zënë</span></li>
+            <li><span class="dot dot--sel"></span><span data-i18n="av_selected">Datat tuaja</span></li>
+          </ul>
+          <p class="avail__demo" data-i18n="av_demo">Kalendar demo: netët e zëna janë shembull. Disponueshmëria juaj reale do të shfaqet këtu kur kalendari të lidhet me rezervimet.</p>
+        </div>
+        <div class="avail__panel reveal" style="--d:120ms">
+          <div class="avail__head">
+            <button type="button" class="avail__nav" id="avPrev" aria-label="Previous month">‹</button>
+            <strong id="avTitle"></strong>
+            <button type="button" class="avail__nav" id="avNext" aria-label="Next month">›</button>
+          </div>
+          <div class="cal" id="avCal"></div>
+          <p class="avail__result" id="avResult" aria-live="polite" data-i18n="av_pick">Zgjidhni ditën e hyrjes.</p>
+          <a class="btn btn--brick avail__book" id="avBook" href="#reserve" hidden data-i18n="av_book">Kërko këto data</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section reserve" id="reserve" data-scene="constellation">
       <div class="container reserve__grid">
         <div class="reserve__intro reveal">
@@ -404,6 +467,69 @@
       </div>
     </section>
 
+    <!-- Reviews: floating bubbles, plus a form to leave a review -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="rv_eyebrow">Mysafirët</p>
+          <h2 data-i18n="rv_h2">Çfarë thonë mysafirët</h2>
+          <p data-i18n="rv_p">Vlerësime nga mysafirët që qëndruan me ne. Lini tuajin më poshtë dhe shfaqet menjëherë këtu.</p>
+        </header>
+        <div class="bubbles" id="bubbles" aria-live="polite">
+          <article class="bubble" style="--dx:10px;--dy:-16px;--dur:10s;--d:0s">
+            <p class="bubble__stars" aria-label="5 / 5">★★★★★</p>
+            <p class="bubble__text" data-i18n="rv_1_t">“Aroma e drurit në mëngjes, qetësia dhe vatra. Erdhëm për fundjavë dhe mbetëm më gjatë.”</p>
+            <p class="bubble__name">Ana M. <small data-i18n="rv_sample">Shembull</small></p>
+          </article>
+          <article class="bubble" style="--dx:-8px;--dy:-12px;--dur:12s;--d:-3s">
+            <p class="bubble__stars" aria-label="4 / 5">★★★★☆</p>
+            <p class="bubble__text" data-i18n="rv_2_t">“Dhjetë minuta nga teleferiku, dhe sauna është perfekte pas një dite në pista.”</p>
+            <p class="bubble__name">Marko P. <small data-i18n="rv_sample">Shembull</small></p>
+          </article>
+          <article class="bubble" style="--dx:12px;--dy:-18px;--dur:9.5s;--d:-6s">
+            <p class="bubble__stars" aria-label="5 / 5">★★★★★</p>
+            <p class="bubble__text" data-i18n="rv_3_t">“Fëmijët e donin tarracën dhe borën. Shumë e pastër dhe e ngrohtë, dhe pronari u përgjigj shpejt në çdo gjë.”</p>
+            <p class="bubble__name">Elena D. <small data-i18n="rv_sample">Shembull</small></p>
+          </article>
+          <article class="bubble" style="--dx:-10px;--dy:-14px;--dur:11s;--d:-1.5s">
+            <p class="bubble__stars" aria-label="5 / 5">★★★★★</p>
+            <p class="bubble__text" data-i18n="rv_4_t">“Qetë natën dhe dritare të mëdha mbi luginë. Do të rezervoja përsëri në dimër.”</p>
+            <p class="bubble__name">Luka T. <small data-i18n="rv_sample">Shembull</small></p>
+          </article>
+        </div>
+        <form class="review-form reveal" id="reviewForm" novalidate>
+          <h3 data-i18n="rv_form_h">Lini një vlerësim</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="reviewName" data-i18n="rv_f_name">Emri juaj</label>
+              <input type="text" id="reviewName" name="name" maxlength="60" required />
+            </div>
+            <div class="field">
+              <label for="reviewStay" data-i18n="rv_f_stay">Qëndrimi (opsionale, p.sh. mars 2027)</label>
+              <input type="text" id="reviewStay" name="stay" maxlength="40" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="reviewRating" data-i18n="rv_f_rating">Vlerësimi</label>
+            <select id="reviewRating" name="rating">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reviewText" data-i18n="rv_f_text">Vlerësimi juaj</label>
+            <textarea id="reviewText" name="text" maxlength="600" required></textarea>
+          </div>
+          <button class="btn btn--brick" type="submit" data-i18n="rv_f_submit">Publiko vlerësimin</button>
+          <p class="form-status" id="reviewStatus" hidden></p>
+          <p class="reserve__note" data-i18n="rv_f_note">Demo: vlerësimet ruhen vetëm në këtë shfletues. Kur faqja të publikohet, do të dërgohen për miratim para se t’i shohin të gjithë.</p>
+        </form>
+      </div>
+    </section>
+
     <!-- CTA band -->
     <section class="cta-band" data-scene="sparks">
       <div class="container">
@@ -463,6 +589,10 @@
   <script defer src="js/main.js"></script>
   <script defer src="js/scenery.js"></script>
   <script defer src="js/tour.js"></script>
+  <script defer src="js/intro.js"></script>
+  <script defer src="js/showcase.js"></script>
+  <script defer src="js/availability.js"></script>
+  <script defer src="js/reviews.js"></script>
   <script defer src="js/sections.js"></script>
 </body>
 </html>

@@ -1,0 +1,199 @@
+/* =====================================================================
+   Vila Brezovica — features.css
+   Intro (snow melts into the villa), mountain showcase, review bubbles,
+   availability calendar, FAQ text motion, header button fix.
+   Everything here is transform/opacity driven so it stays light.
+   ===================================================================== */
+
+/* ---------- Header button: the generic `.nav a` rule was zeroing its
+   horizontal padding, so the label touched the pill edges. ---------- */
+.nav a.nav__cta {
+  padding: 13px 26px;
+  line-height: 1.2;
+  font-size: .98rem;
+  min-width: max-content;
+  letter-spacing: .01em;
+}
+@media (min-width: 721px) and (max-width: 1280px) {
+  .nav a.nav__cta { padding: 11px 20px; font-size: .92rem; }
+}
+
+/* ---------- FAQ: text settles in softly when an answer opens ---------- */
+.faq__item.open .faq__a p {
+  animation: faqIn .75s var(--ease) both;
+}
+.faq__item.open .faq__a p { animation-delay: 120ms; }
+@keyframes faqIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* =====================================================================
+   1. INTRO — white screen of falling snow; scrolling melts it away and
+      the villa rises out of the snow. Then the page continues.
+   ===================================================================== */
+.intro { position: relative; height: 250vh; height: 250svh; background: #F5F2EA; }
+.intro__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #F5F2EA; }
+.intro__photo { position: absolute; inset: 0; overflow: hidden; background: #F5F2EA; }
+.intro__photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: translate3d(0, 100%, 0) scale(1.15);
+  will-change: transform;
+}
+.intro__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(30,24,20,.6), rgba(30,24,20,0) 55%);
+}
+.intro__veil { position: absolute; inset: 0; background: #F5F2EA; will-change: opacity; }
+.intro__snow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.intro__label {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center; color: var(--ink); z-index: 3; padding: 0 var(--gut);
+  will-change: opacity, transform;
+}
+.intro__label .eyebrow { justify-content: center; color: var(--brick); }
+.intro__name {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(2.8rem, 8vw, 6.2rem);
+  line-height: 1; letter-spacing: -.01em; margin: 14px 0 22px; color: var(--walnut);
+}
+.intro__hint { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: #6d6156; }
+.intro__hint::after { content: ""; display: block; width: 1px; height: 46px; margin: 18px auto 0; background: linear-gradient(var(--brick), transparent); animation: hintDrop 2.2s ease-in-out infinite; }
+@keyframes hintDrop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.intro__skip {
+  position: absolute; right: var(--gut); bottom: 28px; z-index: 4;
+  font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(46,38,32,.35); color: var(--walnut);
+  background: rgba(245,242,234,.6);
+}
+.intro__skip:hover { background: var(--walnut); color: var(--cream); }
+
+/* While the intro plays, the header waits behind it. */
+body.intro-on .site-header { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+.site-header { transition: opacity .6s var(--ease), transform .6s var(--ease); }
+
+/* =====================================================================
+   2. SHOWCASE — the page falls back into the drawn mountains, then the
+      villa photos open one by one while the text appears with scrolling.
+   ===================================================================== */
+.showcase { position: relative; height: 420vh; height: 420svh; background: #242a30; color: var(--cream); }
+.showcase__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.showcase__mountains { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.showcase__mountains svg { width: 100%; height: 100%; display: block; }
+.showcase__mountains .layer { will-change: transform; }
+.showcase__frames { position: absolute; top: 50%; right: 6vw; width: min(46vw, 640px); height: min(70vh, 620px); transform: translateY(-50%); }
+.showcase__frame {
+  position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: 22px;
+  opacity: 0; box-shadow: 0 40px 80px -40px rgba(0,0,0,.7);
+  will-change: opacity, transform;
+}
+.showcase__frame img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; }
+.showcase__caps { position: absolute; top: 50%; left: 6vw; width: min(36vw, 520px); transform: translateY(-50%); }
+.showcase__cap { position: absolute; inset: 0 auto auto 0; width: 100%; }
+.showcase__num { display: block; font-family: var(--serif); font-size: 1.1rem; letter-spacing: .25em; color: var(--oak); margin-bottom: 14px; opacity: 0; }
+.showcase__cap h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 4.2vw, 3.6rem); line-height: 1.05; color: var(--cream); margin-bottom: 18px; }
+.showcase__cap p:not(.showcase__num) { font-size: 1.05rem; line-height: 1.65; color: rgba(246,240,228,.86); max-width: 40ch; }
+.sc-w { display: inline-block; opacity: 0; transform: translate3d(0, .4em, 0); }
+.showcase__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(246,240,228,.14); }
+.showcase__bar span { display: block; height: 100%; background: var(--brick); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* =====================================================================
+   3. REVIEWS — floating bubbles plus a form to leave a review.
+   ===================================================================== */
+.reviews { position: relative; }
+.bubbles { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; padding: 8px 0 40px; }
+.bubble {
+  position: relative; width: min(340px, 100%); padding: 26px 28px 24px;
+  border-radius: 40px 40px 40px 12px;
+  background: rgba(255,252,246,.86);
+  border: 1px solid rgba(46,38,32,.12);
+  box-shadow: 0 22px 44px -28px rgba(46,38,32,.5);
+  animation: bubbleFloat var(--dur, 11s) ease-in-out var(--d, 0s) infinite alternate;
+}
+.bubble:nth-child(3n+2) { border-radius: 12px 40px 40px 40px; }
+.bubble:hover { animation-play-state: paused; }
+.bubble--mine { border-color: rgba(47,79,58,.35); }
+.bubble__stars { color: var(--brick); letter-spacing: .18em; font-size: .95rem; }
+.bubble__text { font-family: var(--serif); font-size: 1.32rem; line-height: 1.35; color: var(--ink); margin: 10px 0 16px; font-style: italic; }
+.bubble__name { font-size: .85rem; font-weight: 700; color: #5a4f44; letter-spacing: .04em; }
+.bubble__name small { font-weight: 600; color: var(--fir); margin-left: 8px; letter-spacing: .12em; text-transform: uppercase; font-size: .7rem; }
+@keyframes bubbleFloat {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--dx, 6px), var(--dy, -14px), 0); }
+}
+.review-form { max-width: 720px; margin: 30px auto 0; background: var(--paper); border: 1px solid rgba(46,38,32,.1); border-radius: 22px; padding: clamp(22px, 3.4vw, 36px); box-shadow: 0 30px 60px -40px rgba(46,38,32,.5); }
+.review-form h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 18px; color: var(--walnut); }
+.review-form textarea { min-height: 120px; }
+.review-form .btn { margin-top: 6px; }
+
+/* =====================================================================
+   4. AVAILABILITY — pick dates on a calendar to see if the villa is free.
+   ===================================================================== */
+.avail__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 5vw, 70px); align-items: start; }
+.avail__legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 22px 0 14px; font-size: .92rem; }
+.avail__legend li { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.dot--free { background: var(--fir); }
+.dot--booked { background: rgba(166,68,44,.35); }
+.dot--sel { background: var(--sage); }
+.avail__demo { font-size: .85rem; color: #6d6156; max-width: 46ch; }
+.avail__panel { background: var(--paper); border: 1px solid rgba(46,38,32,.1); border-radius: 22px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 30px 60px -40px rgba(46,38,32,.5); }
+.avail__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-family: var(--serif); font-size: 1.5rem; color: var(--walnut); text-transform: capitalize; }
+.avail__nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(46,38,32,.2); font-size: 1.3rem; line-height: 1; color: var(--fir); transition: background .25s, transform .25s; }
+.avail__nav:hover:not(:disabled) { background: var(--bone); transform: scale(1.06); }
+.avail__nav:disabled { opacity: .35; cursor: not-allowed; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal__wd { text-align: center; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--oak); padding: 6px 0; font-weight: 700; }
+.cal__day {
+  aspect-ratio: 1; border-radius: 12px; font-weight: 700; font-size: .95rem;
+  background: rgba(47,79,58,.11); color: var(--fir);
+  transition: transform .25s var(--ease), background .25s;
+}
+.cal__day:hover:not(:disabled) { transform: translateY(-2px); background: rgba(47,79,58,.22); }
+.cal__day.is-booked { background: rgba(166,68,44,.16); color: var(--brick-d); text-decoration: line-through; cursor: not-allowed; }
+.cal__day.is-past { background: transparent; color: #aaa096; cursor: not-allowed; }
+.cal__day.is-blank { background: transparent; cursor: default; }
+.cal__day.is-range { background: rgba(154,175,140,.5); color: var(--ink); }
+.cal__day.is-sel { background: var(--fir); color: var(--cream); }
+.avail__result { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--bone); font-weight: 600; color: var(--ink); min-height: 52px; }
+.avail__result.is-ok { background: rgba(47,79,58,.14); color: var(--fir); }
+.avail__result.is-busy { background: rgba(166,68,44,.13); color: var(--brick-d); }
+.avail__book { margin-top: 16px; width: 100%; justify-content: center; }
+.avail__book[hidden] { display: none; }
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+@media (max-width: 900px) {
+  .avail__grid { grid-template-columns: 1fr; }
+  .showcase { height: 380vh; height: 380svh; }
+  .showcase__frames { top: 0; right: 0; left: 0; width: auto; height: 100%; transform: none; }
+  .showcase__frame { border-radius: 0; box-shadow: none; }
+  .showcase__sticky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,22,26,.92) 0%, rgba(20,22,26,.55) 45%, rgba(20,22,26,.1) 80%); z-index: 2; pointer-events: none; }
+  .showcase__caps { z-index: 3; top: auto; bottom: 9vh; left: var(--gut); right: var(--gut); width: auto; transform: none; }
+  .showcase__cap { position: absolute; left: 0; right: 0; bottom: 0; top: auto; }
+  .showcase__cap h3 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+  .showcase__cap p:not(.showcase__num) { font-size: .98rem; }
+  .intro__skip { right: 16px; bottom: 18px; }
+}
+@media (max-width: 560px) {
+  .intro { height: 220vh; height: 220svh; }
+  .bubble { width: 100%; }
+}
+
+/* Reduced motion: no pinned sequences and no floating; everything shows plainly. */
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  body.intro-on .site-header { opacity: 1; pointer-events: auto; transform: none; }
+  .showcase { height: auto; background: #242a30; padding: 90px 0; }
+  .showcase__sticky { position: static; height: auto; overflow: visible; }
+  .showcase__mountains { display: none; }
+  .showcase__frames { position: static; width: auto; height: auto; transform: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 var(--gut); margin-bottom: 30px; }
+  .showcase__frame { position: relative; inset: auto; height: 260px; opacity: 1; }
+  .showcase__caps { position: static; width: auto; transform: none; padding: 0 var(--gut); }
+  .showcase__cap { position: static; }
+  .showcase__cap + .showcase__cap { margin-top: 24px; }
+  .showcase__num, .showcase__bar { display: none; }
+  .sc-w { opacity: 1; transform: none; }
+  .bubble, .intro__hint::after { animation: none; }
+  .faq__item.open .faq__a p { animation: none; }
+}

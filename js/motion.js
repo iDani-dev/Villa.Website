@@ -20,7 +20,7 @@
   // Weaker devices and phones get fewer particles, a lower pixel density
   // and a 30 fps cap. They still animate.
   const lowPower = coarse || memory <= 4 || cores <= 4;
-  const maxDpr = lowPower ? 1 : 1.5;
+  const maxDpr = lowPower ? 1 : 1.25;
   const frameInterval = lowPower ? 1000 / 30 : 0;
 
   const TAU = Math.PI * 2;

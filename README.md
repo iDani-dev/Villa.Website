@@ -272,3 +272,12 @@ git push
 
 Built as a static site so it is easy to own, easy to hand over, and free to
 keep online.
+
+## Version 3 features (intro, showcase, reviews, availability)
+
+- **Intro** (`js/intro.js`): a white screen with falling snow. Scrolling melts and blows the snow away while the villa rises out of it. Skip button included. Turned off automatically for visitors who prefer reduced motion.
+- **Showcase** (`js/showcase.js`): after the hero, the page falls back into drawn mountains; four villa photos open one by one, with caption words appearing as you scroll.
+- **Reviews** (`js/reviews.js`): floating review bubbles plus a form. The four bubbles in `index.html` are **sample reviews** — replace them with real guest reviews before launch. Reviews typed by visitors are stored only in that visitor's browser (demo mode). Real shared reviews need a database and an approval step.
+- **Availability** (`js/availability.js`): calendar where guests pick check-in and check-out days. The booked nights are **sample data** in the `BOOKED` list at the top of the file — replace them with your real bookings. The chosen dates are sent to the reservation form.
+- **Fonts**: headings use Cormorant Garamond, hosted in `fonts/` (no Google requests).
+- **Styles**: `css/features.css` holds everything for these sections.
