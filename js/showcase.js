@@ -123,12 +123,16 @@
 
   /* ---------- Frame loop ---------- */
   let target = 0, cur = 0;
+  let top = 0, range = 1;
+  function measure() {
+    top = VBMotion.docTop(root);
+    range = Math.max(1, root.offsetHeight - sticky.offsetHeight);
+  }
 
   const engine = M.loop((now, dt) => {
     // READS: layout values first, once per frame.
-    const range = root.offsetHeight - sticky.offsetHeight;
-    const rect = root.getBoundingClientRect();
-    target = range > 0 ? clamp01(-rect.top / range) : 0;
+    // Cached on resize. Only scrollY is read here, so no layout is forced.
+    target = range > 0 ? clamp01((window.scrollY - top) / range) : 0;
 
     // Ease toward the scroll position, frame-rate independent.
     cur = M.ease(cur, target, dt, 10);
@@ -206,7 +210,12 @@
   }
 
   window.addEventListener("scroll", () => engine.start(), { passive: true });
-  window.addEventListener("resize", () => engine.start());
+  window.addEventListener("resize", () => {
+    measure();
+    engine.start();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => { measure(); engine.start(); }).observe(root);
+  measure();
 
   cur = 0;
   engine.start();

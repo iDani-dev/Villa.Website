@@ -254,7 +254,23 @@
     return clamp(v * (scale == null ? 1 : scale) + rock, 0, 1);
   }
 
+  /* Document position from offsetTop/offsetLeft. These ignore transforms,
+     so they are safe to cache: a scroll loop can then read scrollY alone and
+     never ask the browser to recalculate layout in the middle of a frame. */
+  function docTop(el) {
+    let y = 0;
+    for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  }
+  function docLeft(el) {
+    let x = 0;
+    for (let n = el; n; n = n.offsetParent) x += n.offsetLeft;
+    return x;
+  }
+
   window.VBMotion = {
+    docTop,
+    docLeft,
     reduce,
     coarse,
     lowPower,

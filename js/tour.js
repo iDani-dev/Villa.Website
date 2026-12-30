@@ -32,14 +32,18 @@
   let lastP = -1;
   let target = 0;
   let cur = 0;
+  let top = 0, range = 1;
+  function measure() {
+    top = VBMotion.docTop(tour);
+    range = Math.max(1, tour.offsetHeight - sticky.offsetHeight);
+  }
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
   const engine = M.loop((now, dt) => {
     // READS: all layout values first.
-    const range = tour.offsetHeight - sticky.offsetHeight;
-    const rect = tour.getBoundingClientRect();
-    target = range > 0 ? clamp01(-rect.top / range) : 0;
+    // Cached on resize. Only scrollY is read here, so no layout is forced.
+    target = range > 0 ? clamp01((window.scrollY - top) / range) : 0;
 
     cur = M.ease(cur, target, dt, 9);
     if (Math.abs(target - cur) < 0.0004) cur = target;
@@ -90,7 +94,12 @@
   }
 
   window.addEventListener("scroll", () => engine.start(), { passive: true });
-  window.addEventListener("resize", () => engine.start());
+  window.addEventListener("resize", () => {
+    measure();
+    engine.start();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => { measure(); engine.start(); }).observe(tour);
+  measure();
 
   cur = 0;
   engine.start();

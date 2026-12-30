@@ -706,6 +706,8 @@
       const r = section.getBoundingClientRect();
       s.w = Math.max(1, r.width);
       s.h = Math.max(1, r.height);
+      s.ox = M.docLeft(section);
+      s.oy = M.docTop(section);
       s.dpr = Math.min(window.devicePixelRatio || 1, M.maxDpr);
       canvas.width = Math.round(s.w * s.dpr);
       canvas.height = Math.round(s.h * s.dpr);
@@ -727,10 +729,11 @@
       resizeFrame = requestAnimationFrame(resize);
     };
 
-    const localPoint = (e) => {
-      const r = section.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    };
+    // Uses the cached document position from resize; no layout read per move.
+    const localPoint = (e) => ({
+      x: e.clientX + window.scrollX - (s.ox || 0),
+      y: e.clientY + window.scrollY - (s.oy || 0),
+    });
 
     section.addEventListener(
       "pointermove",

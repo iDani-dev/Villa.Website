@@ -46,13 +46,20 @@ if ("IntersectionObserver" in window) {
 /* ---------- Header scroll state + progress bar ---------- */
 const header = $("#siteHeader");
 const progress = $("#progress");
+let docH = 0;
+const measureDoc = () => {
+  docH = document.documentElement.scrollHeight - window.innerHeight;
+};
 const onScroll = () => {
+  // Reads first, then writes, so the browser lays out once per frame.
   const y = window.scrollY || document.documentElement.scrollTop;
+  const pct = docH > 0 ? (y / docH) * 100 : 0;
   header.classList.toggle("scrolled", y > 60);
-  const h = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = h > 0 ? (y / h) * 100 : 0;
   if (progress) progress.style.width = pct + "%";
 };
+window.addEventListener("resize", measureDoc);
+window.addEventListener("load", measureDoc);
+measureDoc();
 // Batch the header and progress-bar update into one frame per scroll burst.
 let headerTick = false;
 window.addEventListener(
@@ -73,15 +80,22 @@ onScroll();
 const heroMedia = $("#heroMedia");
 const heroSection = $("#hero");
 let ticking = false;
+let heroTop = 0;
+const measureHero = () => {
+  heroTop = window.VBMotion ? VBMotion.docTop(heroSection) : heroSection.getBoundingClientRect().top + window.scrollY;
+};
 const parallax = () => {
   if (!heroMedia || !heroSection) return;
-  const rect = heroSection.getBoundingClientRect();
-  if (rect.bottom > 0 && rect.top < window.innerHeight) {
-    const offset = rect.top * 0.18;
+  const top = heroTop - window.scrollY; // viewport top of the hero, no layout read
+  const bottom = top + heroSection.offsetHeight;
+  if (bottom > 0 && top < window.innerHeight) {
+    const offset = top * 0.18;
     heroMedia.style.transform = `scale(1.12) translateY(${offset}px)`;
   }
   ticking = false;
 };
+window.addEventListener("resize", measureHero);
+window.addEventListener("load", measureHero);
 window.addEventListener(
   "scroll",
   () => {
@@ -92,6 +106,7 @@ window.addEventListener(
   },
   { passive: true }
 );
+measureHero();
 parallax();
 
 /* ---------- Mobile navigation ---------- */
@@ -272,19 +287,28 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 const reduceMotionPref = window.matchMedia("(prefers-reduced-motion: reduce)");
 const parallaxEls = reduceMotionPref.matches ? [] : $$("[data-parallax]");
 let parallaxTick = false;
+// Positions are measured on resize, not on every frame. A frame then only
+// reads scrollY, so nothing forces a layout pass while the page scrolls.
+let parallaxCache = [];
+const measureParallax = () => {
+  parallaxCache = parallaxEls.map((el) => ({
+    el,
+    top: window.VBMotion ? VBMotion.docTop(el) : el.getBoundingClientRect().top + window.scrollY,
+    h: el.offsetHeight,
+    speed: parseFloat(el.dataset.parallax) || 0.06,
+  }));
+};
 const updateParallax = () => {
   parallaxTick = false;
   const vh = window.innerHeight;
-  // Read every position first, then write every style. Interleaving the
-  // two would recalculate the layout once per photo, every frame.
-  const reads = parallaxEls.map((el) => ({ el, r: el.getBoundingClientRect() }));
-  for (const { el, r } of reads) {
-    if (r.bottom < -120 || r.top > vh + 120) continue; // off screen: skip
-    const speed = parseFloat(el.dataset.parallax) || 0.06;
-    const offset = r.top + r.height / 2 - vh / 2;
-    const max = r.height * 0.05;
-    const y = Math.max(-max, Math.min(max, -offset * speed));
-    el.style.translate = `0 ${y.toFixed(1)}px`;
+  const sy = window.scrollY;
+  for (const c of parallaxCache) {
+    const top = c.top - sy; // viewport position, no layout read
+    if (top + c.h < -120 || top > vh + 120) continue; // off screen: skip
+    const offset = top + c.h / 2 - vh / 2;
+    const max = c.h * 0.05;
+    const y = Math.max(-max, Math.min(max, -offset * c.speed));
+    c.el.style.translate = `0 ${y.toFixed(1)}px`;
   }
 };
 if (parallaxEls.length) {
@@ -298,12 +322,17 @@ if (parallaxEls.length) {
     },
     { passive: true }
   );
-  window.addEventListener("resize", () => {
+  const remeasure = () => {
+    measureParallax();
     if (!parallaxTick) {
       parallaxTick = true;
       requestAnimationFrame(updateParallax);
     }
-  });
+  };
+  window.addEventListener("resize", remeasure);
+  window.addEventListener("load", remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  measureParallax();
   updateParallax();
 }
 

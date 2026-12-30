@@ -384,6 +384,9 @@
     const r = hero.getBoundingClientRect();
     s.w = Math.max(1, r.width);
     s.h = Math.max(1, r.height);
+    // Document position, cached here so pointer moves need no layout read.
+    s.ox = M.docLeft(hero);
+    s.oy = M.docTop(hero);
     s.dpr = Math.min(window.devicePixelRatio || 1, M.maxDpr);
     canvas.width = Math.round(s.w * s.dpr);
     canvas.height = Math.round(s.h * s.dpr);
@@ -415,9 +418,8 @@
 
   function onPointerMove(e) {
     if (M.reduce.matches) return;
-    const r = hero.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
+    const x = e.clientX + window.scrollX - s.ox;
+    const y = e.clientY + window.scrollY - s.oy;
     const now = performance.now();
 
     if (s.pointerIn) {
